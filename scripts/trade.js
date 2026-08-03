@@ -83,10 +83,19 @@ class AssetManager {
     );
   }
 
-  setTab(tab) {
+  async setTab(tab) {
     this.currentTab = tab;
     this.searchQuery = '';
     document.getElementById('assetSearch').value = '';
+
+    if (tab === 'favourites') {
+      try {
+        this.favouriteAssets = await this.assetService.fetchFavouriteAssets();
+      } catch (error) {
+        console.error('Failed to load favourite assets:', error);
+      }
+    }
+
     this.renderAssetList();
   }
 
@@ -98,6 +107,28 @@ class AssetManager {
   selectAsset(assetId) {
     this.selectedAsset = this.allAssets.find(a => a.asset_id === assetId);
     console.log('Selected asset:', this.selectedAsset);
+  }
+
+  async toggleFavourite(assetId) {
+    const asset = this.allAssets.find(a => a.asset_id === assetId);
+    if (!asset) return;
+
+    const isFavourite = this.favouriteAssets.some(a => a.asset_id === assetId);
+    const newStatus = !isFavourite;
+
+    try {
+      await this.assetService.updateFavouriteStatus(assetId, newStatus);
+
+      if (newStatus) {
+        this.favouriteAssets.push(asset);
+      } else {
+        this.favouriteAssets = this.favouriteAssets.filter(a => a.asset_id !== assetId);
+      }
+
+      this.renderAssetList();
+    } catch (error) {
+      console.error('Failed to update favourite status:', error);
+    }
   }
 
   showLoadingState() {
@@ -141,6 +172,8 @@ class AssetManager {
 
     const barColor = typeColors[asset.asset_type] || '#9D5826';
     const widthPercent = Math.min(100, 40 + (asset.asset_name.length * 5));
+    const isFavourite = this.favouriteAssets.some(a => a.asset_id === asset.asset_id);
+    const starIcon = isFavourite ? '★' : '☆';
 
     return `
       <div class="flex flex-col p-3 cursor-pointer hover:bg-cream rounded-lg transition border-l-4"
@@ -149,7 +182,14 @@ class AssetManager {
            title="${asset.asset_name} (${asset.asset_type}) - ${asset.asset_sector}">
         <div class="flex items-center justify-between mb-2">
           <span class="text-sm font-semibold text-secondary">${asset.asset_name}</span>
-          <span class="text-xs bg-secondary text-white px-2 py-1 rounded">${asset.asset_type}</span>
+          <div class="flex items-center gap-2">
+            <span class="text-xs bg-secondary text-white px-2 py-1 rounded">${asset.asset_type}</span>
+            <button class="favorite-btn transition hover:scale-125"
+                    data-asset-id="${asset.asset_id}"
+                    style="font-size: 28px; color: ${isFavourite ? '#FFD700' : '#E8E8E8'}; cursor: pointer; line-height: 1; padding: 0 4px;">
+              ${starIcon}
+            </button>
+          </div>
         </div>
         <div class="flex items-center gap-2 mb-2">
           <div class="w-full bg-gray-200 rounded-full h-2">
@@ -194,6 +234,14 @@ function initializeApp() {
 
   // Asset list click handler
   document.getElementById('assetList').addEventListener('click', (e) => {
+    const favoriteBtn = e.target.closest('.favorite-btn');
+    if (favoriteBtn) {
+      e.stopPropagation();
+      const assetId = favoriteBtn.dataset.assetId;
+      assetManager.toggleFavourite(assetId);
+      return;
+    }
+
     const div = e.target.closest('div[data-asset-id]');
     if (!div) return;
     const assetId = div.dataset.assetId;
