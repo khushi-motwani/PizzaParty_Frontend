@@ -13,42 +13,55 @@
           secondary: '#9D5826',
           accent: '#9C2913',
           success: '#30983E',
-          cream: '#E9C590'
+          cream: '#E9C590',
+          'light-cream': '#F1D7B2',
+          'page-bg': '#F6E7D1'
         }
       }
     }
   }
 </script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Itim&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" rel="stylesheet">
 <style>
-  body { background-color: #E9C590; }
+  body { background-color: #F1D7B2; }
+  .itim-regular {
+    font-family: "Itim", cursive;
+    font-weight: 400;
+    font-style: normal;
+  }
+  .michroma-regular {
+    font-family: "Michroma", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
 </style>
 </head>
-<body class="bg-cream text-secondary">
+<body class="bg-page-bg text-secondary">
 
 <div class="min-h-screen w-full">
+  <!-- HEADER -->
+  <header class="bg-light-cream border-b-2 border-secondary px-10 py-2 flex justify-between items-center">
+    <div class="flex items-center gap-6">
+      <img src="logo.png" alt="Logo" class="w-32 h-32 rounded-lg">
+      <h1 class="text-4xl font-light text-secondary itim-regular">PIZZA PLATFORM</h1>
+    </div>
+    <div class="text-2xl font-semibold text-secondary michroma-regular">Portfolio Profile</div>
+    <nav class="flex gap-2">
+      <a href="home.html" class="px-8 py-3 border-2 border-secondary bg-primary text-white text-base font-semibold rounded-lg hover:bg-accent transition">HOME</a>
+      <a href="trade.html" class="px-8 py-3 border-2 border-secondary bg-white text-secondary text-base font-semibold rounded-lg hover:bg-cream transition">TRADE</a>
+    </nav>
+  </header>
+
   <div class="max-w-7xl mx-auto">
-
-    <!-- HEADER -->
-    <header class="bg-white border-b-2 border-secondary px-10 py-6 flex justify-between items-center">
-      <div class="flex items-center gap-6">
-        <div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center text-white text-2xl font-bold">🍕</div>
-        <h1 class="text-3xl font-light text-secondary">PIZZA PLATFORM</h1>
-      </div>
-      <div class="text-sm font-semibold text-secondary">Portfolio Profile</div>
-      <nav class="flex gap-2">
-        <a href="home.html" class="px-6 py-2 border-2 border-secondary bg-primary text-white text-sm font-semibold rounded-lg hover:bg-accent transition">HOME</a>
-        <a href="trade.html" class="px-6 py-2 border-2 border-secondary bg-white text-secondary text-sm font-semibold rounded-lg hover:bg-cream transition">TRADE</a>
-      </nav>
-    </header>
-
     <div class="px-10 py-8">
 
     <!-- TOTAL BALANCE SECTION -->
     <div class="mb-8">
       <div class="flex items-baseline gap-2 mb-6">
         <div>
-          <h2 class="text-xs text-secondary opacity-70 mb-2 tracking-wide">TOTAL BALANCE</h2>
+          <h2 class="text-xs text-secondary opacity-70 mb-2 tracking-wide michroma-regular">TOTAL BALANCE</h2>
           <span id="totalBalance" class="text-5xl font-bold text-accent">$ 123,456.78</span>
         </div>
         <button id="balanceToggle" class="text-2xl text-secondary cursor-pointer ml-auto opacity-60 hover:opacity-100">&#9650;</button>
@@ -58,24 +71,24 @@
       <div class="grid grid-cols-4 gap-4">
         <div class="border-2 border-secondary bg-white p-6 rounded-xl">
           <div class="text-3xl mb-3">💵</div>
-          <div class="text-xs text-secondary opacity-70 mb-2 tracking-wide">CONTRIBUTION</div>
+          <div class="text-xs text-secondary opacity-70 mb-2 tracking-wide michroma-regular">CONTRIBUTION</div>
           <span id="contribution" class="text-2xl font-bold text-secondary">$ 50,000.00</span>
         </div>
         <div class="border-2 border-secondary bg-white p-6 rounded-xl">
           <div class="text-3xl mb-3">📈</div>
-          <div class="text-xs text-secondary opacity-70 mb-2 tracking-wide">GROWTH</div>
+          <div class="text-xs text-secondary opacity-70 mb-2 tracking-wide michroma-regular">GROWTH</div>
           <span id="growth" class="text-2xl font-bold text-success">+$73,456.78</span>
           <div class="text-sm text-success mt-1">+146.9%</div>
         </div>
         <div class="border-2 border-secondary bg-white p-6 rounded-xl">
           <div class="text-3xl mb-3">📊</div>
-          <div class="text-xs text-secondary opacity-70 mb-2 tracking-wide">TODAY</div>
+          <div class="text-xs text-secondary opacity-70 mb-2 tracking-wide michroma-regular">TODAY</div>
           <span id="today" class="text-2xl font-bold text-primary">+$1,245.32</span>
           <div class="text-sm text-primary mt-1">+1.02%</div>
         </div>
         <div class="border-2 border-secondary bg-white p-6 rounded-xl">
           <div class="text-3xl mb-3">💼</div>
-          <div class="text-xs text-secondary opacity-70 mb-2 tracking-wide">PORTFOLIOS</div>
+          <div class="text-xs text-secondary opacity-70 mb-2 tracking-wide michroma-regular">PORTFOLIOS</div>
           <span class="text-2xl font-bold text-secondary">2</span>
           <div class="text-sm text-secondary mt-1">Active</div>
         </div>
@@ -87,7 +100,7 @@
 
       <!-- PERFORMANCE CHART -->
       <div class="col-span-2">
-        <div class="text-xs text-secondary opacity-70 mb-3 tracking-wide font-semibold">PERFORMANCE</div>
+        <div class="text-xs text-secondary opacity-70 mb-3 tracking-wide font-semibold michroma-regular">PERFORMANCE</div>
         <div class="border-2 border-secondary bg-white p-6 rounded-xl" style="aspect-ratio: auto; height: 350px;">
           <canvas id="performanceChart"></canvas>
         </div>
@@ -95,7 +108,7 @@
 
       <!-- BREAKDOWN CHART -->
       <div>
-        <div class="text-xs text-secondary opacity-70 mb-3 tracking-wide font-semibold">BREAKDOWN</div>
+        <div class="text-xs text-secondary opacity-70 mb-3 tracking-wide font-semibold michroma-regular">BREAKDOWN</div>
         <div class="border-2 border-secondary bg-white p-6 rounded-xl" style="height: 350px;">
           <canvas id="breakdownChart"></canvas>
         </div>
@@ -105,7 +118,7 @@
 
     <!-- PORTFOLIO SELECTOR -->
     <div class="mb-8">
-      <div class="text-xs text-secondary opacity-70 mb-3 tracking-wide font-semibold">PORTFOLIOS</div>
+      <div class="text-xs text-secondary opacity-70 mb-3 tracking-wide font-semibold michroma-regular">PORTFOLIOS</div>
       <select id="portfolioSelect" class="w-full px-4 py-3 border-2 border-secondary text-secondary text-sm bg-white rounded-xl mb-2">
         <option>All Portfolios</option>
         <option>Portfolio A</option>
@@ -123,7 +136,7 @@
 
     <!-- TRANSACTION HISTORY -->
     <div>
-      <div class="text-xs text-secondary opacity-70 mb-3 tracking-wide font-semibold">TRANSACTION HISTORY</div>
+      <div class="text-xs text-secondary opacity-70 mb-3 tracking-wide font-semibold michroma-regular">TRANSACTION HISTORY</div>
       <select id="transactionFilter" class="px-4 py-2 border-2 border-secondary text-secondary text-sm bg-white rounded-xl mb-3">
         <option>All Transactions</option>
         <option>Buy Orders</option>
