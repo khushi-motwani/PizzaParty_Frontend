@@ -3,156 +3,194 @@
 <head>
 <meta charset="UTF-8">
 <title>Pizza Platform - Trade & Watch</title>
-<link rel="stylesheet" href="style.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          primary: '#D76E25',
+          secondary: '#9D5826',
+          accent: '#9C2913',
+          success: '#30983E',
+          cream: '#E9C590'
+        }
+      }
+    }
+  }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  body { background-color: #E9C590; }
+</style>
 </head>
-<body>
+<body class="bg-cream text-secondary">
 
-<div class="app">
-  <div class="content">
+<div class="min-h-screen w-full">
+  <div class="max-w-7xl mx-auto">
 
-    <header>
-      <div>
-        <h1>PIZZA PLATFORM</h1>
+    <!-- HEADER -->
+    <header class="bg-white border-b-2 border-secondary px-10 py-6 flex justify-between items-center">
+      <div class="flex items-center gap-6">
+        <div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center text-white text-2xl font-bold">🍕</div>
+        <h1 class="text-3xl font-light text-secondary">PIZZA PLATFORM</h1>
       </div>
-      <div class="page-label">Trade &amp; Watch</div>
-      <nav>
-        <a href="index.html" class="nav-btn">HOME</a>
-        <a href="trade.html" class="nav-btn active">TRADE</a>
+      <div class="text-sm font-semibold text-secondary">Trade &amp; Watch</div>
+      <nav class="flex gap-2">
+        <a href="home.html" class="px-6 py-2 border-2 border-secondary bg-white text-secondary text-sm font-semibold rounded-lg hover:bg-cream transition">HOME</a>
+        <a href="trade.html" class="px-6 py-2 border-2 border-secondary bg-primary text-white text-sm font-semibold rounded-lg hover:bg-accent transition">TRADE</a>
       </nav>
     </header>
 
-    <div class="trade-grid">
+    <div class="px-10 py-8">
+
+    <div class="grid grid-cols-3 gap-6">
 
       <!-- ASSET / FAVOURITES LIST -->
-      <div class="card">
-        <div class="tabs">
-          <button id="assetTab" class="active">Asset</button>
-          <button id="favouritesTab">Favourites</button>
+      <div class="border-2 border-secondary bg-white p-6 rounded-xl">
+        <div class="flex gap-0 mb-4 overflow-hidden rounded-lg">
+          <button id="assetTab" class="flex-1 px-4 py-2 border-r border-secondary bg-secondary text-white font-bold text-sm active">Asset</button>
+          <button id="favouritesTab" class="flex-1 px-4 py-2 bg-white text-secondary font-bold text-sm hover:bg-gray-50">Favourites</button>
         </div>
-        <input type="text" id="assetSearch" placeholder="Search Asset">
+        <input type="text" id="assetSearch" placeholder="Search Asset" class="w-full px-3 py-2 border-2 border-secondary text-secondary text-sm mb-4 bg-white rounded-lg">
         <ul id="assetList">
-          <!-- TEMP: populate from DB. .trend holds up/down indicator -->
-          <li><span class="bar" style="width:70%;"></span><span class="trend">&#9650;</span></li>
-          <li><span class="bar" style="width:35%;"></span><span class="trend">&#9660;</span></li>
-          <li><span class="bar" style="width:55%;"></span><span class="trend">&#9650;</span></li>
-          <li><span class="bar" style="width:80%;"></span><span class="trend">&#9660;</span></li>
-          <li><span class="bar" style="width:30%;"></span><span class="trend">&#9650;</span></li>
-          <li><span class="bar" style="width:60%;"></span><span class="trend">&#9660;</span></li>
-          <li><span class="bar" style="width:45%;"></span><span class="trend">&#9650;</span></li>
+          <li class="flex items-center justify-between p-3 cursor-pointer hover:bg-cream rounded-lg transition">
+            <span class="inline-block h-3 bg-primary rounded-full" style="width:70%;"></span>
+            <span class="text-lg text-success ml-2">&#9650;</span>
+          </li>
+          <li class="flex items-center justify-between p-3 cursor-pointer hover:bg-cream rounded-lg transition">
+            <span class="inline-block h-3 bg-secondary rounded-full" style="width:35%;"></span>
+            <span class="text-lg text-accent ml-2">&#9660;</span>
+          </li>
+          <li class="flex items-center justify-between p-3 cursor-pointer hover:bg-cream rounded-lg transition">
+            <span class="inline-block h-3 bg-primary rounded-full" style="width:55%;"></span>
+            <span class="text-lg text-success ml-2">&#9650;</span>
+          </li>
+          <li class="flex items-center justify-between p-3 cursor-pointer hover:bg-cream rounded-lg transition">
+            <span class="inline-block h-3 bg-secondary rounded-full" style="width:80%;"></span>
+            <span class="text-lg text-accent ml-2">&#9660;</span>
+          </li>
+          <li class="flex items-center justify-between p-3 cursor-pointer hover:bg-cream rounded-lg transition">
+            <span class="inline-block h-3 bg-primary rounded-full" style="width:30%;"></span>
+            <span class="text-lg text-success ml-2">&#9650;</span>
+          </li>
+          <li class="flex items-center justify-between p-3 cursor-pointer hover:bg-cream rounded-lg transition">
+            <span class="inline-block h-3 bg-secondary rounded-full" style="width:60%;"></span>
+            <span class="text-lg text-accent ml-2">&#9660;</span>
+          </li>
+          <li class="flex items-center justify-between p-3 cursor-pointer hover:bg-cream rounded-lg transition">
+            <span class="inline-block h-3 bg-primary rounded-full" style="width:45%;"></span>
+            <span class="text-lg text-success ml-2">&#9650;</span>
+          </li>
         </ul>
       </div>
 
       <!-- ASSET DETAILS -->
-      <div class="card">
-        <div class="section-label"><strong>ASSET DETAILS</strong></div>
-        <div class="timeframe-row">
-          <button class="tf-btn active" data-range="1D">1D</button>
-          <button class="tf-btn" data-range="1W">1W</button>
-          <button class="tf-btn" data-range="1M">1M</button>
-          <button class="tf-btn" data-range="1Y">1Y</button>
+      <div class="border-2 border-secondary bg-white p-6 rounded-xl">
+        <div class="text-xs text-secondary opacity-70 tracking-wide font-semibold mb-4">ASSET DETAILS</div>
+        <div class="flex gap-0 mb-4 overflow-hidden rounded-lg">
+          <button class="tf-btn flex-1 px-3 py-2 border-r border-secondary bg-secondary text-white font-bold text-sm active" data-range="1D">1D</button>
+          <button class="tf-btn flex-1 px-3 py-2 border-r border-secondary bg-white text-secondary font-bold text-sm hover:bg-gray-50" data-range="1W">1W</button>
+          <button class="tf-btn flex-1 px-3 py-2 border-r border-secondary bg-white text-secondary font-bold text-sm hover:bg-gray-50" data-range="1M">1M</button>
+          <button class="tf-btn flex-1 px-3 py-2 bg-white text-secondary font-bold text-sm hover:bg-gray-50" data-range="1Y">1Y</button>
         </div>
-        <!-- Replace with a real chart populated from DB -->
-        <div class="placeholder-box asset-chart" id="assetChart"></div>
-        <div class="detail-lines">
-          <!-- TEMP: asset description text, replace with DB content -->
-          <span class="bar" style="width:100%;"></span>
-          <span class="bar" style="width:90%;"></span>
-          <span class="bar" style="width:70%;"></span>
-          <span class="bar" style="width:60%;"></span>
+        <div class="w-full h-48">
+          <canvas id="assetChart"></canvas>
         </div>
       </div>
 
       <!-- ASSET PRICE + ORDER -->
       <div>
-        <div class="card">
-          <div class="section-label"><strong>ASSET PRICE</strong></div>
-          <div class="price-row">
-            <span id="assetPrice">$ 123.78</span> <!-- TEMP -->
-            <div class="price-today">
-              Today<br>
-              <span id="assetTodayChange">-$ (0%)</span> <!-- TEMP -->
-              <button id="priceToggle" title="Expand/collapse">&#9650;</button>
+        <div class="border-2 border-secondary bg-white p-6 rounded-xl mb-6">
+          <div class="text-xs text-secondary opacity-70 tracking-wide font-semibold mb-4">ASSET PRICE</div>
+          <div class="flex justify-between items-start">
+            <span id="assetPrice" class="text-4xl font-bold text-accent">$ 123.78</span>
+            <div class="text-right text-sm">
+              <div class="text-secondary text-xs opacity-70">TODAY</div>
+              <div id="assetTodayChange" class="font-semibold text-success">+$ 8.50</div>
+              <div class="text-success text-xs mt-1">+7.4%</div>
             </div>
           </div>
         </div>
 
-        <div class="card order-card">
-          <div class="section-label">ORDER</div>
+        <div class="border-2 border-secondary bg-white p-6 rounded-xl">
+          <div class="text-xs text-secondary opacity-70 tracking-wide font-semibold mb-4">ORDER</div>
 
-          <div class="order-row">
-            <label for="orderPortfolio">Portfolio</label>
-            <select id="orderPortfolio">
+          <div class="flex items-center justify-between mb-4">
+            <label for="orderPortfolio" class="text-sm">Portfolio</label>
+            <select id="orderPortfolio" class="px-3 py-2 border-2 border-secondary text-secondary text-sm bg-white rounded-lg min-w-40">
               <option>Portfolio A</option>
-              <!-- TEMP: populate from DB -->
+              <option>Portfolio B</option>
             </select>
           </div>
 
-          <button id="currentBalance">Current Balance: $</button> <!-- TEMP -->
+          <button id="currentBalance" class="w-full px-3 py-2 bg-gray-200 text-secondary text-center text-sm mb-4 rounded-lg font-semibold">Balance: $85,230.50</button>
 
-          <div class="order-row">
-            <label>Action</label>
-            <div class="action-options">
-              <label><input type="radio" name="action" value="buy" checked> BUY</label>
-              <label><input type="radio" name="action" value="sell"> SELL</label>
+          <div class="flex items-center justify-between mb-4">
+            <label class="text-sm font-semibold">Action</label>
+            <div class="flex gap-6">
+              <label class="flex items-center gap-2 text-sm cursor-pointer"><input type="radio" name="action" value="buy" checked> BUY</label>
+              <label class="flex items-center gap-2 text-sm cursor-pointer"><input type="radio" name="action" value="sell"> SELL</label>
             </div>
           </div>
 
-          <div class="order-row">
-            <label for="quantity">Quantity</label>
-            <input type="number" id="quantity" min="0" placeholder="0">
+          <div class="flex items-center justify-between mb-4">
+            <label for="quantity" class="text-sm font-semibold">Quantity</label>
+            <input type="number" id="quantity" min="0" placeholder="0" class="px-3 py-2 border-2 border-secondary text-secondary text-sm bg-white rounded-lg min-w-40">
           </div>
 
-          <div class="order-row">
-            <label>Total</label>
-            <span id="orderTotal">$ 0.00</span> <!-- TEMP: calculate from price * quantity -->
+          <div class="flex items-center justify-between mb-6">
+            <label class="text-sm font-semibold">Total</label>
+            <span id="orderTotal" class="text-2xl font-bold text-accent">$ 0.00</span>
           </div>
 
-          <button id="confirmOrder">Confirm</button>
+          <button id="confirmOrder" class="w-full px-4 py-3 bg-secondary text-white font-bold text-sm cursor-pointer hover:bg-accent transition rounded-lg">Confirm</button>
         </div>
       </div>
 
     </div>
 
+    </div>
   </div>
 </div>
 
 <script>
-  // ---- Asset / Favourites tabs ----
   const assetTab = document.getElementById('assetTab');
   const favouritesTab = document.getElementById('favouritesTab');
   [assetTab, favouritesTab].forEach(btn => {
     btn.addEventListener('click', () => {
-      assetTab.classList.remove('active');
-      favouritesTab.classList.remove('active');
-      btn.classList.add('active');
-      // TODO: fetch and render the appropriate list (all assets vs favourites) from DB
+      assetTab.classList.remove('bg-secondary', 'text-white');
+      assetTab.classList.add('bg-white', 'text-secondary');
+      favouritesTab.classList.remove('bg-secondary', 'text-white');
+      favouritesTab.classList.add('bg-white', 'text-secondary');
+      btn.classList.add('bg-secondary', 'text-white');
+      btn.classList.remove('bg-white', 'text-secondary');
+      console.log('Tab switched to:', btn.id);
     });
   });
 
-  // ---- Search filter ----
   document.getElementById('assetSearch').addEventListener('input', (e) => {
-    // TODO: filter #assetList items based on e.target.value
     console.log('Searching assets for:', e.target.value);
   });
 
-  // ---- Timeframe buttons (1D/1W/1M/1Y) ----
   document.querySelectorAll('.tf-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      // TODO: reload #assetChart data for btn.dataset.range from DB
+      document.querySelectorAll('.tf-btn').forEach(b => {
+        b.classList.remove('bg-secondary', 'text-white');
+        b.classList.add('bg-white', 'text-secondary');
+      });
+      btn.classList.add('bg-secondary', 'text-white');
+      btn.classList.remove('bg-white', 'text-secondary');
       console.log('Timeframe selected:', btn.dataset.range);
     });
   });
 
-  // ---- Asset list item click ----
   document.getElementById('assetList').addEventListener('click', (e) => {
     const li = e.target.closest('li');
     if (!li) return;
-    // TODO: load selected asset's details/price/chart from DB
+    console.log('Asset selected');
   });
 
-  // ---- Price section collapse toggle ----
   const priceToggle = document.getElementById('priceToggle');
   let priceExpanded = true;
   priceToggle.addEventListener('click', () => {
@@ -160,24 +198,59 @@
     priceToggle.innerHTML = priceExpanded ? '&#9650;' : '&#9660;';
   });
 
-  // ---- Order form ----
   document.getElementById('orderPortfolio').addEventListener('change', (e) => {
-    // TODO: fetch current balance for e.target.value from DB and update #currentBalance
     console.log('Order portfolio changed:', e.target.value);
   });
 
   const quantityInput = document.getElementById('quantity');
   const orderTotal = document.getElementById('orderTotal');
   quantityInput.addEventListener('input', () => {
-    // TEMP calc using placeholder price; replace assetPricePerUnit with real DB value
     const assetPricePerUnit = 123.78;
     const qty = parseFloat(quantityInput.value) || 0;
     orderTotal.textContent = '$ ' + (qty * assetPricePerUnit).toFixed(2);
   });
 
   document.getElementById('confirmOrder').addEventListener('click', () => {
-    // TODO: submit order (portfolio, action, quantity) to DB/API
     console.log('Confirm order clicked');
+  });
+
+  // Asset Chart with dummy data
+  const assetCtx = document.getElementById('assetChart').getContext('2d');
+  new Chart(assetCtx, {
+    type: 'line',
+    data: {
+      labels: ['9am', '10am', '11am', '12pm', '1pm', '2pm', '3pm', '4pm'],
+      datasets: [{
+        label: 'AAPL Price',
+        data: [115.23, 116.50, 115.87, 118.32, 121.45, 120.98, 123.45, 123.78],
+        borderColor: '#D76E25',
+        backgroundColor: 'rgba(215, 110, 37, 0.1)',
+        tension: 0.4,
+        fill: true,
+        pointBackgroundColor: '#D76E25',
+        pointBorderColor: '#fff',
+        pointBorderWidth: 2,
+        pointRadius: 5
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: true,
+      plugins: {
+        legend: { display: false }
+      },
+      scales: {
+        y: {
+          beginAtZero: false,
+          ticks: { color: '#9D5826' },
+          grid: { color: 'rgba(157, 88, 38, 0.1)' }
+        },
+        x: {
+          ticks: { color: '#9D5826' },
+          grid: { color: 'rgba(157, 88, 38, 0.1)' }
+        }
+      }
+    }
   });
 </script>
 

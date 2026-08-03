@@ -3,156 +3,262 @@
 <head>
 <meta charset="UTF-8">
 <title>Pizza Platform - Home</title>
-<link rel="stylesheet" href="style.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          primary: '#D76E25',
+          secondary: '#9D5826',
+          accent: '#9C2913',
+          success: '#30983E',
+          cream: '#E9C590'
+        }
+      }
+    }
+  }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  body { background-color: #E9C590; }
+</style>
 </head>
-<body>
+<body class="bg-cream text-secondary">
 
-<div class="app">
-  <div class="content">
+<div class="min-h-screen w-full">
+  <div class="max-w-7xl mx-auto">
 
-    <header>
-      <div>
-        <h1>PIZZA PLATFORM</h1>
+    <!-- HEADER -->
+    <header class="bg-white border-b-2 border-secondary px-10 py-6 flex justify-between items-center">
+      <div class="flex items-center gap-6">
+        <div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center text-white text-2xl font-bold">🍕</div>
+        <h1 class="text-3xl font-light text-secondary">PIZZA PLATFORM</h1>
       </div>
-      <div class="page-label">Portfolio Profile</div>
-      <nav>
-        <a href="index.html" class="nav-btn active">HOME</a>
-        <a href="trade.html" class="nav-btn">TRADE</a>
+      <div class="text-sm font-semibold text-secondary">Portfolio Profile</div>
+      <nav class="flex gap-2">
+        <a href="home.html" class="px-6 py-2 border-2 border-secondary bg-primary text-white text-sm font-semibold rounded-lg hover:bg-accent transition">HOME</a>
+        <a href="trade.html" class="px-6 py-2 border-2 border-secondary bg-white text-secondary text-sm font-semibold rounded-lg hover:bg-cream transition">TRADE</a>
       </nav>
     </header>
 
-    <div class="main-grid">
+    <div class="px-10 py-8">
 
-      <!-- LEFT COLUMN -->
-      <div>
-        <div class="balance-row">
-          <div>
-            <h2>TOTAL BALANCE All/Individual Portfolio</h2>
-            <span id="totalBalance">$ 123,456.78</span> <!-- TEMP: replace with DB value -->
-          </div>
-          <button id="balanceToggle" title="Expand/collapse">&#9650;</button>
+    <!-- TOTAL BALANCE SECTION -->
+    <div class="mb-8">
+      <div class="flex items-baseline gap-2 mb-6">
+        <div>
+          <h2 class="text-xs text-secondary opacity-70 mb-2 tracking-wide">TOTAL BALANCE</h2>
+          <span id="totalBalance" class="text-5xl font-bold text-accent">$ 123,456.78</span>
         </div>
-
-        <div class="stats-row">
-          <div>
-            <span class="label">Contribution</span>
-            <span id="contribution">$ 0.00</span> <!-- TEMP -->
-          </div>
-          <div>
-            <span class="label">Growth</span>
-            <span id="growth">+$0 (0%)</span> <!-- TEMP -->
-          </div>
-          <div>
-            <span class="label">Today</span>
-            <span id="today">-$0 (0%)</span> <!-- TEMP -->
-          </div>
-        </div>
-
-        <div class="section-label">Performance All/Individual Portfolio</div>
-        <!-- Replace this box with a chart (canvas / chart.js) populated from DB -->
-        <div class="placeholder-box" id="performanceChart"></div>
+        <button id="balanceToggle" class="text-2xl text-secondary cursor-pointer ml-auto opacity-60 hover:opacity-100">&#9650;</button>
       </div>
 
-      <!-- RIGHT COLUMN -->
-      <div>
-        <select id="portfolioSelect">
-          <option>All Portfolios</option>
-          <!-- TEMP: populate options from DB -->
-        </select>
-        <div class="portfolio-list-box" id="portfolioList">
-          <!-- TEMP: list of individual portfolios goes here -->
+      <!-- METRICS CARDS -->
+      <div class="grid grid-cols-4 gap-4">
+        <div class="border-2 border-secondary bg-white p-6 rounded-xl">
+          <div class="text-3xl mb-3">💵</div>
+          <div class="text-xs text-secondary opacity-70 mb-2 tracking-wide">CONTRIBUTION</div>
+          <span id="contribution" class="text-2xl font-bold text-secondary">$ 50,000.00</span>
         </div>
+        <div class="border-2 border-secondary bg-white p-6 rounded-xl">
+          <div class="text-3xl mb-3">📈</div>
+          <div class="text-xs text-secondary opacity-70 mb-2 tracking-wide">GROWTH</div>
+          <span id="growth" class="text-2xl font-bold text-success">+$73,456.78</span>
+          <div class="text-sm text-success mt-1">+146.9%</div>
+        </div>
+        <div class="border-2 border-secondary bg-white p-6 rounded-xl">
+          <div class="text-3xl mb-3">📊</div>
+          <div class="text-xs text-secondary opacity-70 mb-2 tracking-wide">TODAY</div>
+          <span id="today" class="text-2xl font-bold text-primary">+$1,245.32</span>
+          <div class="text-sm text-primary mt-1">+1.02%</div>
+        </div>
+        <div class="border-2 border-secondary bg-white p-6 rounded-xl">
+          <div class="text-3xl mb-3">💼</div>
+          <div class="text-xs text-secondary opacity-70 mb-2 tracking-wide">PORTFOLIOS</div>
+          <span class="text-2xl font-bold text-secondary">2</span>
+          <div class="text-sm text-secondary mt-1">Active</div>
+        </div>
+      </div>
+    </div>
 
-        <div class="breakdown-box">
-          <div class="section-label">Breakdown (Asset, Sector etc)</div>
-          <!-- Replace this box with a chart populated from DB -->
-          <div class="placeholder-box" id="breakdownChart"></div>
-          <ul id="breakdownList">
-            <!-- TEMP bars, replace widths/labels from DB -->
-            <li><span class="bar" style="width:80%;"></span></li>
-            <li><span class="bar" style="width:55%;"></span></li>
-            <li><span class="bar" style="width:35%;"></span></li>
-          </ul>
+    <!-- CHARTS SECTION -->
+    <div class="grid grid-cols-3 gap-6 mb-8">
+
+      <!-- PERFORMANCE CHART -->
+      <div class="col-span-2">
+        <div class="text-xs text-secondary opacity-70 mb-3 tracking-wide font-semibold">PERFORMANCE</div>
+        <div class="border-2 border-secondary bg-white p-6 rounded-xl" style="aspect-ratio: auto; height: 350px;">
+          <canvas id="performanceChart"></canvas>
+        </div>
+      </div>
+
+      <!-- BREAKDOWN CHART -->
+      <div>
+        <div class="text-xs text-secondary opacity-70 mb-3 tracking-wide font-semibold">BREAKDOWN</div>
+        <div class="border-2 border-secondary bg-white p-6 rounded-xl" style="height: 350px;">
+          <canvas id="breakdownChart"></canvas>
         </div>
       </div>
 
     </div>
 
-    <div class="transactions">
-      <select id="transactionFilter">
-        <option>Transaction History</option>
-        <!-- TEMP: could be filter options e.g. Buy/Sell/Deposit -->
+    <!-- PORTFOLIO SELECTOR -->
+    <div class="mb-8">
+      <div class="text-xs text-secondary opacity-70 mb-3 tracking-wide font-semibold">PORTFOLIOS</div>
+      <select id="portfolioSelect" class="w-full px-4 py-3 border-2 border-secondary text-secondary text-sm bg-white rounded-xl mb-2">
+        <option>All Portfolios</option>
+        <option>Portfolio A</option>
+        <option>Portfolio B</option>
+        <option>Crypto Holdings</option>
       </select>
-      <table id="transactionTable">
-        <thead>
-          <tr>
-            <!-- TEMP headers, adjust to match DB columns -->
-            <th>Date</th>
-            <th>Type</th>
-            <th>Asset</th>
-            <th>Amount</th>
-          </tr>
-        </thead>
-        <tbody id="transactionTableBody">
-          <tr>
-            <td colspan="4">No transactions loaded yet</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="border-2 border-secondary min-h-32 p-4 text-sm bg-white rounded-xl" id="portfolioList">
+        <div class="font-semibold text-secondary mb-4">Your Portfolios</div>
+        <div class="text-sm text-secondary mb-3">📍 Portfolio A</div>
+        <div class="text-lg font-bold text-primary mb-4">$85,230.50</div>
+        <div class="text-sm text-secondary mb-3 pt-3 border-t border-gray-200">📍 Portfolio B</div>
+        <div class="text-lg font-bold text-secondary">$38,226.28</div>
+      </div>
     </div>
 
+    <!-- TRANSACTION HISTORY -->
+    <div>
+      <div class="text-xs text-secondary opacity-70 mb-3 tracking-wide font-semibold">TRANSACTION HISTORY</div>
+      <select id="transactionFilter" class="px-4 py-2 border-2 border-secondary text-secondary text-sm bg-white rounded-xl mb-3">
+        <option>All Transactions</option>
+        <option>Buy Orders</option>
+        <option>Sell Orders</option>
+        <option>Deposits</option>
+      </select>
+      <div class="border-2 border-secondary bg-white rounded-xl overflow-hidden">
+        <table id="transactionTable" class="w-full text-sm">
+          <thead>
+            <tr class="bg-primary text-white border-b-2 border-secondary">
+              <th class="px-4 py-3 text-left font-semibold">Date</th>
+              <th class="px-4 py-3 text-left font-semibold">Type</th>
+              <th class="px-4 py-3 text-left font-semibold">Asset</th>
+              <th class="px-4 py-3 text-left font-semibold">Amount</th>
+            </tr>
+          </thead>
+          <tbody id="transactionTableBody">
+            <tr class="border-b border-gray-200 hover:bg-gray-50 transition">
+              <td class="px-4 py-3">2026-08-01</td>
+              <td class="px-4 py-3"><span class="bg-success text-white px-3 py-1 rounded-lg text-xs font-semibold">BUY</span></td>
+              <td class="px-4 py-3">AAPL</td>
+              <td class="px-4 py-3 text-success font-semibold">+$5,230.00</td>
+            </tr>
+            <tr class="border-b border-gray-200 hover:bg-gray-50 transition">
+              <td class="px-4 py-3">2026-07-31</td>
+              <td class="px-4 py-3"><span class="bg-accent text-white px-3 py-1 rounded-lg text-xs font-semibold">SELL</span></td>
+              <td class="px-4 py-3">TSLA</td>
+              <td class="px-4 py-3 text-accent font-semibold">-$3,150.50</td>
+            </tr>
+            <tr class="border-b border-gray-200 hover:bg-gray-50 transition">
+              <td class="px-4 py-3">2026-07-30</td>
+              <td class="px-4 py-3"><span class="bg-primary text-white px-3 py-1 rounded-lg text-xs font-semibold">DEPOSIT</span></td>
+              <td class="px-4 py-3">USD</td>
+              <td class="px-4 py-3 text-primary font-semibold">+$10,000.00</td>
+            </tr>
+            <tr class="border-b border-gray-200 hover:bg-gray-50 transition">
+              <td class="px-4 py-3">2026-07-29</td>
+              <td class="px-4 py-3"><span class="bg-success text-white px-3 py-1 rounded-lg text-xs font-semibold">BUY</span></td>
+              <td class="px-4 py-3">VOO</td>
+              <td class="px-4 py-3 text-success font-semibold">+$2,500.00</td>
+            </tr>
+            <tr class="hover:bg-gray-50 transition">
+              <td class="px-4 py-3">2026-07-28</td>
+              <td class="px-4 py-3"><span class="bg-accent text-white px-3 py-1 rounded-lg text-xs font-semibold">SELL</span></td>
+              <td class="px-4 py-3">MSFT</td>
+              <td class="px-4 py-3 text-accent font-semibold">-$1,234.78</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    </div>
   </div>
 </div>
 
 <script>
-  // ---- Collapse/expand total balance section ----
   const balanceToggle = document.getElementById('balanceToggle');
   let expanded = true;
   balanceToggle.addEventListener('click', () => {
     expanded = !expanded;
     balanceToggle.innerHTML = expanded ? '&#9650;' : '&#9660;';
-    // TODO: show/hide extra balance detail if needed
   });
 
-  // ---- Portfolio dropdown ----
   document.getElementById('portfolioSelect').addEventListener('change', (e) => {
-    // TODO: fetch portfolio data for e.target.value from DB and re-render
     console.log('Selected portfolio:', e.target.value);
   });
 
-  // ---- Transaction filter dropdown ----
   document.getElementById('transactionFilter').addEventListener('change', (e) => {
-    // TODO: fetch/filter transactions from DB based on e.target.value
     console.log('Selected filter:', e.target.value);
   });
 
-  // ---- Example: functions you'll hook up to your DB later ----
+  // Performance Chart
+  const performanceCtx = document.getElementById('performanceChart').getContext('2d');
+  new Chart(performanceCtx, {
+    type: 'line',
+    data: {
+      labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'],
+      datasets: [{
+        label: 'Portfolio Value',
+        data: [50000, 52500, 51800, 55000, 60000, 65000, 70000, 123456.78],
+        borderColor: '#D76E25',
+        backgroundColor: 'rgba(215, 110, 37, 0.1)',
+        tension: 0.4,
+        fill: true,
+        pointBackgroundColor: '#D76E25',
+        pointBorderColor: '#fff',
+        pointBorderWidth: 2,
+        pointRadius: 6
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: true,
+      plugins: {
+        legend: { display: false }
+      },
+      scales: {
+        y: {
+          beginAtZero: false,
+          ticks: { color: '#9D5826' },
+          grid: { color: 'rgba(157, 88, 38, 0.1)' }
+        },
+        x: {
+          ticks: { color: '#9D5826' },
+          grid: { color: 'rgba(157, 88, 38, 0.1)' }
+        }
+      }
+    }
+  });
 
-  async function loadTotalBalance() {
-    // const res = await fetch('/api/portfolio/balance');
-    // const data = await res.json();
-    // document.getElementById('totalBalance').textContent = data.total;
-  }
-
-  async function loadPerformanceChart() {
-    // fetch chart data and render into #performanceChart
-  }
-
-  async function loadBreakdown() {
-    // fetch breakdown data and render into #breakdownChart / #breakdownList
-  }
-
-  async function loadTransactionHistory() {
-    // const res = await fetch('/api/transactions');
-    // const rows = await res.json();
-    // build <tr> elements and inject into #transactionTableBody
-  }
-
-  // Call these on page load once your endpoints exist:
-  // loadTotalBalance();
-  // loadPerformanceChart();
-  // loadBreakdown();
-  // loadTransactionHistory();
+  // Breakdown Chart
+  const breakdownCtx = document.getElementById('breakdownChart').getContext('2d');
+  new Chart(breakdownCtx, {
+    type: 'doughnut',
+    data: {
+      labels: ['Tech (45%)', 'Finance (25%)', 'Energy (15%)', 'Healthcare (15%)'],
+      datasets: [{
+        data: [45, 25, 15, 15],
+        backgroundColor: ['#D76E25', '#9D5826', '#9C2913', '#30983E'],
+        borderColor: '#E9C590',
+        borderWidth: 3
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: true,
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: { color: '#9D5826', padding: 15 }
+        }
+      }
+    }
+  });
 </script>
 
 </body>
