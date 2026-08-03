@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -m http.server 8000)",
+      "Bash(Start-Sleep -Milliseconds 500)",
+      "Bash(chromium-cli --screenshot \"c:\\\\Users\\\\Administrator\\\\Desktop\\\\pizzaparty\\\\PizzaParty_Frontend\\\\home.html\" --output-file \"c:\\\\temp\\\\home-screenshot.png\")",
+      "Bash(curl -s http://localhost:8000/home.html)",
+      "Bash(curl -s http://localhost:8000/trade.html)"
+    ]
+  }
+}

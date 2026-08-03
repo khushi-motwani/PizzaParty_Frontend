@@ -1,0 +1,43 @@
+/* Tailwind CSS is now handling most styles via CDN */
+
+:root {
+  --primary: #D76E25;
+  --secondary: #9D5826;
+  --accent: #9C2913;
+  --success: #30983E;
+  --cream: #E9C590;
+}
+
+/* Smooth transitions for interactive elements */
+button, input, select {
+  appearance: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover, button:focus {
+  outline: none;
+}
+
+/* Chart containers */
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Number input spinners */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Focus states */
+input:focus, select:focus, button:focus {
+  outline: 2px solid #D76E25;
+  outline-offset: 2px;
+}
