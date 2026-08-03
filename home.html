@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pizza Platform - Home</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+  <div class="content">
+
+    <header>
+      <div>
+        <h1>PIZZA PLATFORM</h1>
+      </div>
+      <div class="page-label">Portfolio Profile</div>
+      <nav>
+        <a href="index.html" class="nav-btn active">HOME</a>
+        <a href="trade.html" class="nav-btn">TRADE</a>
+      </nav>
+    </header>
+
+    <div class="main-grid">
+
+      <!-- LEFT COLUMN -->
+      <div>
+        <div class="balance-row">
+          <div>
+            <h2>TOTAL BALANCE All/Individual Portfolio</h2>
+            <span id="totalBalance">$ 123,456.78</span> <!-- TEMP: replace with DB value -->
+          </div>
+          <button id="balanceToggle" title="Expand/collapse">&#9650;</button>
+        </div>
+
+        <div class="stats-row">
+          <div>
+            <span class="label">Contribution</span>
+            <span id="contribution">$ 0.00</span> <!-- TEMP -->
+          </div>
+          <div>
+            <span class="label">Growth</span>
+            <span id="growth">+$0 (0%)</span> <!-- TEMP -->
+          </div>
+          <div>
+            <span class="label">Today</span>
+            <span id="today">-$0 (0%)</span> <!-- TEMP -->
+          </div>
+        </div>
+
+        <div class="section-label">Performance All/Individual Portfolio</div>
+        <!-- Replace this box with a chart (canvas / chart.js) populated from DB -->
+        <div class="placeholder-box" id="performanceChart"></div>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div>
+        <select id="portfolioSelect">
+          <option>All Portfolios</option>
+          <!-- TEMP: populate options from DB -->
+        </select>
+        <div class="portfolio-list-box" id="portfolioList">
+          <!-- TEMP: list of individual portfolios goes here -->
+        </div>
+
+        <div class="breakdown-box">
+          <div class="section-label">Breakdown (Asset, Sector etc)</div>
+          <!-- Replace this box with a chart populated from DB -->
+          <div class="placeholder-box" id="breakdownChart"></div>
+          <ul id="breakdownList">
+            <!-- TEMP bars, replace widths/labels from DB -->
+            <li><span class="bar" style="width:80%;"></span></li>
+            <li><span class="bar" style="width:55%;"></span></li>
+            <li><span class="bar" style="width:35%;"></span></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="transactions">
+      <select id="transactionFilter">
+        <option>Transaction History</option>
+        <!-- TEMP: could be filter options e.g. Buy/Sell/Deposit -->
+      </select>
+      <table id="transactionTable">
+        <thead>
+          <tr>
+            <!-- TEMP headers, adjust to match DB columns -->
+            <th>Date</th>
+            <th>Type</th>
+            <th>Asset</th>
+            <th>Amount</th>
+          </tr>
+        </thead>
+        <tbody id="transactionTableBody">
+          <tr>
+            <td colspan="4">No transactions loaded yet</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // ---- Collapse/expand total balance section ----
+  const balanceToggle = document.getElementById('balanceToggle');
+  let expanded = true;
+  balanceToggle.addEventListener('click', () => {
+    expanded = !expanded;
+    balanceToggle.innerHTML = expanded ? '&#9650;' : '&#9660;';
+    // TODO: show/hide extra balance detail if needed
+  });
+
+  // ---- Portfolio dropdown ----
+  document.getElementById('portfolioSelect').addEventListener('change', (e) => {
+    // TODO: fetch portfolio data for e.target.value from DB and re-render
+    console.log('Selected portfolio:', e.target.value);
+  });
+
+  // ---- Transaction filter dropdown ----
+  document.getElementById('transactionFilter').addEventListener('change', (e) => {
+    // TODO: fetch/filter transactions from DB based on e.target.value
+    console.log('Selected filter:', e.target.value);
+  });
+
+  // ---- Example: functions you'll hook up to your DB later ----
+
+  async function loadTotalBalance() {
+    // const res = await fetch('/api/portfolio/balance');
+    // const data = await res.json();
+    // document.getElementById('totalBalance').textContent = data.total;
+  }
+
+  async function loadPerformanceChart() {
+    // fetch chart data and render into #performanceChart
+  }
+
+  async function loadBreakdown() {
+    // fetch breakdown data and render into #breakdownChart / #breakdownList
+  }
+
+  async function loadTransactionHistory() {
+    // const res = await fetch('/api/transactions');
+    // const rows = await res.json();
+    // build <tr> elements and inject into #transactionTableBody
+  }
+
+  // Call these on page load once your endpoints exist:
+  // loadTotalBalance();
+  // loadPerformanceChart();
+  // loadBreakdown();
+  // loadTransactionHistory();
+</script>
+
+</body>
+</html>

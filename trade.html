@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pizza Platform - Trade & Watch</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+  <div class="content">
+
+    <header>
+      <div>
+        <h1>PIZZA PLATFORM</h1>
+      </div>
+      <div class="page-label">Trade &amp; Watch</div>
+      <nav>
+        <a href="index.html" class="nav-btn">HOME</a>
+        <a href="trade.html" class="nav-btn active">TRADE</a>
+      </nav>
+    </header>
+
+    <div class="trade-grid">
+
+      <!-- ASSET / FAVOURITES LIST -->
+      <div class="card">
+        <div class="tabs">
+          <button id="assetTab" class="active">Asset</button>
+          <button id="favouritesTab">Favourites</button>
+        </div>
+        <input type="text" id="assetSearch" placeholder="Search Asset">
+        <ul id="assetList">
+          <!-- TEMP: populate from DB. .trend holds up/down indicator -->
+          <li><span class="bar" style="width:70%;"></span><span class="trend">&#9650;</span></li>
+          <li><span class="bar" style="width:35%;"></span><span class="trend">&#9660;</span></li>
+          <li><span class="bar" style="width:55%;"></span><span class="trend">&#9650;</span></li>
+          <li><span class="bar" style="width:80%;"></span><span class="trend">&#9660;</span></li>
+          <li><span class="bar" style="width:30%;"></span><span class="trend">&#9650;</span></li>
+          <li><span class="bar" style="width:60%;"></span><span class="trend">&#9660;</span></li>
+          <li><span class="bar" style="width:45%;"></span><span class="trend">&#9650;</span></li>
+        </ul>
+      </div>
+
+      <!-- ASSET DETAILS -->
+      <div class="card">
+        <div class="section-label"><strong>ASSET DETAILS</strong></div>
+        <div class="timeframe-row">
+          <button class="tf-btn active" data-range="1D">1D</button>
+          <button class="tf-btn" data-range="1W">1W</button>
+          <button class="tf-btn" data-range="1M">1M</button>
+          <button class="tf-btn" data-range="1Y">1Y</button>
+        </div>
+        <!-- Replace with a real chart populated from DB -->
+        <div class="placeholder-box asset-chart" id="assetChart"></div>
+        <div class="detail-lines">
+          <!-- TEMP: asset description text, replace with DB content -->
+          <span class="bar" style="width:100%;"></span>
+          <span class="bar" style="width:90%;"></span>
+          <span class="bar" style="width:70%;"></span>
+          <span class="bar" style="width:60%;"></span>
+        </div>
+      </div>
+
+      <!-- ASSET PRICE + ORDER -->
+      <div>
+        <div class="card">
+          <div class="section-label"><strong>ASSET PRICE</strong></div>
+          <div class="price-row">
+            <span id="assetPrice">$ 123.78</span> <!-- TEMP -->
+            <div class="price-today">
+              Today<br>
+              <span id="assetTodayChange">-$ (0%)</span> <!-- TEMP -->
+              <button id="priceToggle" title="Expand/collapse">&#9650;</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card order-card">
+          <div class="section-label">ORDER</div>
+
+          <div class="order-row">
+            <label for="orderPortfolio">Portfolio</label>
+            <select id="orderPortfolio">
+              <option>Portfolio A</option>
+              <!-- TEMP: populate from DB -->
+            </select>
+          </div>
+
+          <button id="currentBalance">Current Balance: $</button> <!-- TEMP -->
+
+          <div class="order-row">
+            <label>Action</label>
+            <div class="action-options">
+              <label><input type="radio" name="action" value="buy" checked> BUY</label>
+              <label><input type="radio" name="action" value="sell"> SELL</label>
+            </div>
+          </div>
+
+          <div class="order-row">
+            <label for="quantity">Quantity</label>
+            <input type="number" id="quantity" min="0" placeholder="0">
+          </div>
+
+          <div class="order-row">
+            <label>Total</label>
+            <span id="orderTotal">$ 0.00</span> <!-- TEMP: calculate from price * quantity -->
+          </div>
+
+          <button id="confirmOrder">Confirm</button>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // ---- Asset / Favourites tabs ----
+  const assetTab = document.getElementById('assetTab');
+  const favouritesTab = document.getElementById('favouritesTab');
+  [assetTab, favouritesTab].forEach(btn => {
+    btn.addEventListener('click', () => {
+      assetTab.classList.remove('active');
+      favouritesTab.classList.remove('active');
+      btn.classList.add('active');
+      // TODO: fetch and render the appropriate list (all assets vs favourites) from DB
+    });
+  });
+
+  // ---- Search filter ----
+  document.getElementById('assetSearch').addEventListener('input', (e) => {
+    // TODO: filter #assetList items based on e.target.value
+    console.log('Searching assets for:', e.target.value);
+  });
+
+  // ---- Timeframe buttons (1D/1W/1M/1Y) ----
+  document.querySelectorAll('.tf-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      // TODO: reload #assetChart data for btn.dataset.range from DB
+      console.log('Timeframe selected:', btn.dataset.range);
+    });
+  });
+
+  // ---- Asset list item click ----
+  document.getElementById('assetList').addEventListener('click', (e) => {
+    const li = e.target.closest('li');
+    if (!li) return;
+    // TODO: load selected asset's details/price/chart from DB
+  });
+
+  // ---- Price section collapse toggle ----
+  const priceToggle = document.getElementById('priceToggle');
+  let priceExpanded = true;
+  priceToggle.addEventListener('click', () => {
+    priceExpanded = !priceExpanded;
+    priceToggle.innerHTML = priceExpanded ? '&#9650;' : '&#9660;';
+  });
+
+  // ---- Order form ----
+  document.getElementById('orderPortfolio').addEventListener('change', (e) => {
+    // TODO: fetch current balance for e.target.value from DB and update #currentBalance
+    console.log('Order portfolio changed:', e.target.value);
+  });
+
+  const quantityInput = document.getElementById('quantity');
+  const orderTotal = document.getElementById('orderTotal');
+  quantityInput.addEventListener('input', () => {
+    // TEMP calc using placeholder price; replace assetPricePerUnit with real DB value
+    const assetPricePerUnit = 123.78;
+    const qty = parseFloat(quantityInput.value) || 0;
+    orderTotal.textContent = '$ ' + (qty * assetPricePerUnit).toFixed(2);
+  });
+
+  document.getElementById('confirmOrder').addEventListener('click', () => {
+    // TODO: submit order (portfolio, action, quantity) to DB/API
+    console.log('Confirm order clicked');
+  });
+</script>
+
+</body>
+</html>
