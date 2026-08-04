@@ -53,35 +53,8 @@
           <button id="favouritesTab" class="flex-1 px-4 py-2 bg-white text-secondary font-bold text-sm hover:bg-gray-50">Favourites</button>
         </div>
         <input type="text" id="assetSearch" placeholder="Search Asset" class="w-full px-3 py-2 border-2 border-secondary text-secondary text-sm mb-4 bg-white rounded-lg">
-        <ul id="assetList">
-          <li class="flex items-center justify-between p-3 cursor-pointer hover:bg-cream rounded-lg transition">
-            <span class="inline-block h-3 bg-primary rounded-full" style="width:70%;"></span>
-            <span class="text-lg text-success ml-2">&#9650;</span>
-          </li>
-          <li class="flex items-center justify-between p-3 cursor-pointer hover:bg-cream rounded-lg transition">
-            <span class="inline-block h-3 bg-secondary rounded-full" style="width:35%;"></span>
-            <span class="text-lg text-accent ml-2">&#9660;</span>
-          </li>
-          <li class="flex items-center justify-between p-3 cursor-pointer hover:bg-cream rounded-lg transition">
-            <span class="inline-block h-3 bg-primary rounded-full" style="width:55%;"></span>
-            <span class="text-lg text-success ml-2">&#9650;</span>
-          </li>
-          <li class="flex items-center justify-between p-3 cursor-pointer hover:bg-cream rounded-lg transition">
-            <span class="inline-block h-3 bg-secondary rounded-full" style="width:80%;"></span>
-            <span class="text-lg text-accent ml-2">&#9660;</span>
-          </li>
-          <li class="flex items-center justify-between p-3 cursor-pointer hover:bg-cream rounded-lg transition">
-            <span class="inline-block h-3 bg-primary rounded-full" style="width:30%;"></span>
-            <span class="text-lg text-success ml-2">&#9650;</span>
-          </li>
-          <li class="flex items-center justify-between p-3 cursor-pointer hover:bg-cream rounded-lg transition">
-            <span class="inline-block h-3 bg-secondary rounded-full" style="width:60%;"></span>
-            <span class="text-lg text-accent ml-2">&#9660;</span>
-          </li>
-          <li class="flex items-center justify-between p-3 cursor-pointer hover:bg-cream rounded-lg transition">
-            <span class="inline-block h-3 bg-primary rounded-full" style="width:45%;"></span>
-            <span class="text-lg text-success ml-2">&#9650;</span>
-          </li>
+        <ul id="assetList" class="space-y-1 h-96 overflow-y-auto pr-2">
+          <!-- Assets will be loaded dynamically here -->
         </ul>
       </div>
 
@@ -154,105 +127,9 @@
   </div>
 </div>
 
-<script>
-  const assetTab = document.getElementById('assetTab');
-  const favouritesTab = document.getElementById('favouritesTab');
-  [assetTab, favouritesTab].forEach(btn => {
-    btn.addEventListener('click', () => {
-      assetTab.classList.remove('bg-secondary', 'text-white');
-      assetTab.classList.add('bg-white', 'text-secondary');
-      favouritesTab.classList.remove('bg-secondary', 'text-white');
-      favouritesTab.classList.add('bg-white', 'text-secondary');
-      btn.classList.add('bg-secondary', 'text-white');
-      btn.classList.remove('bg-white', 'text-secondary');
-      console.log('Tab switched to:', btn.id);
-    });
-  });
-
-  document.getElementById('assetSearch').addEventListener('input', (e) => {
-    console.log('Searching assets for:', e.target.value);
-  });
-
-  document.querySelectorAll('.tf-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.tf-btn').forEach(b => {
-        b.classList.remove('bg-secondary', 'text-white');
-        b.classList.add('bg-white', 'text-secondary');
-      });
-      btn.classList.add('bg-secondary', 'text-white');
-      btn.classList.remove('bg-white', 'text-secondary');
-      console.log('Timeframe selected:', btn.dataset.range);
-    });
-  });
-
-  document.getElementById('assetList').addEventListener('click', (e) => {
-    const li = e.target.closest('li');
-    if (!li) return;
-    console.log('Asset selected');
-  });
-
-  const priceToggle = document.getElementById('priceToggle');
-  let priceExpanded = true;
-  priceToggle.addEventListener('click', () => {
-    priceExpanded = !priceExpanded;
-    priceToggle.innerHTML = priceExpanded ? '&#9650;' : '&#9660;';
-  });
-
-  document.getElementById('orderPortfolio').addEventListener('change', (e) => {
-    console.log('Order portfolio changed:', e.target.value);
-  });
-
-  const quantityInput = document.getElementById('quantity');
-  const orderTotal = document.getElementById('orderTotal');
-  quantityInput.addEventListener('input', () => {
-    const assetPricePerUnit = 123.78;
-    const qty = parseFloat(quantityInput.value) || 0;
-    orderTotal.textContent = '$ ' + (qty * assetPricePerUnit).toFixed(2);
-  });
-
-  document.getElementById('confirmOrder').addEventListener('click', () => {
-    console.log('Confirm order clicked');
-  });
-
-  // Asset Chart with dummy data
-  const assetCtx = document.getElementById('assetChart').getContext('2d');
-  new Chart(assetCtx, {
-    type: 'line',
-    data: {
-      labels: ['9am', '10am', '11am', '12pm', '1pm', '2pm', '3pm', '4pm'],
-      datasets: [{
-        label: 'AAPL Price',
-        data: [115.23, 116.50, 115.87, 118.32, 121.45, 120.98, 123.45, 123.78],
-        borderColor: '#D76E25',
-        backgroundColor: 'rgba(215, 110, 37, 0.1)',
-        tension: 0.4,
-        fill: true,
-        pointBackgroundColor: '#D76E25',
-        pointBorderColor: '#fff',
-        pointBorderWidth: 2,
-        pointRadius: 5
-      }]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: true,
-      plugins: {
-        legend: { display: false }
-      },
-      scales: {
-        y: {
-          beginAtZero: false,
-          ticks: { color: '#9D5826' },
-          grid: { color: 'rgba(157, 88, 38, 0.1)' }
-        },
-        x: {
-          ticks: { color: '#9D5826' },
-          grid: { color: 'rgba(157, 88, 38, 0.1)' }
-        }
-      }
-    }
-  });
-</script>
+<script src="scripts/service/asset-service.js"></script>
+<script src="scripts/manager/asset-manager.js"></script>
+<script src="scripts/trade.js"></script>
 
 </body>
 </html>
