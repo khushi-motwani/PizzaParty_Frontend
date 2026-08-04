@@ -7,6 +7,12 @@ const CONFIG = {
 let assetManager = null;
 let initialized = false;
 
+async function loadDefaultAssetDetails() {
+  if (assetManager.allAssets.length > 0) {
+    await assetManager.selectAsset(assetManager.allAssets[0].asset_id);
+  }
+}
+
 function initializeApp() {
   if (initialized) return;
   initialized = true;
@@ -117,8 +123,10 @@ function initializeApp() {
     }
   });
 
-  // Load assets
-  assetManager.initialize();
+  // Load assets and then load first asset details
+  assetManager.initialize().then(() => {
+    loadDefaultAssetDetails();
+  });
 }
 
 function updateTabUI(activeTabId) {

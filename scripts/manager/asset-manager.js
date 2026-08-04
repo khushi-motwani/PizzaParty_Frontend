@@ -58,9 +58,30 @@ class AssetManager {
     this.renderAssetList();
   }
 
-  selectAsset(assetId) {
-    this.selectedAsset = this.allAssets.find(a => a.asset_id === assetId);
-    console.log('Selected asset:', this.selectedAsset);
+  async selectAsset(assetId) {
+    try {
+      this.selectedAsset = this.allAssets.find(a => a.asset_id === assetId);
+      const quote = await this.assetService.fetchQuote(assetId);
+      this.displayAssetDetails(quote);
+    } catch (error) {
+      console.error('Failed to select asset:', error);
+      this.showAssetDetailsError(error.message);
+    }
+  }
+
+  displayAssetDetails(quote) {
+    const priceChange = quote.price - quote.previous_close;
+    const priceChangePercent = ((priceChange / quote.previous_close) * 100).toFixed(2);
+
+    document.getElementById('assetPrice').textContent = `$ ${quote.price.toFixed(2)}`;
+    document.getElementById('assetTodayChange').textContent = `${priceChange >= 0 ? '+' : ''}$ ${priceChange.toFixed(2)}`;
+
+    const percentageElement = document.getElementById('assetTodayChange').nextElementSibling;
+    percentageElement.textContent = `${priceChange >= 0 ? '+' : ''}${priceChangePercent}%`;
+  }
+
+  showAssetDetailsError(message) {
+    document.getElementById('assetPrice').textContent = 'Error loading';
   }
 
   async toggleFavourite(assetId) {

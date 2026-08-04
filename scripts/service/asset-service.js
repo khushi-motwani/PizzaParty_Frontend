@@ -25,6 +25,17 @@ class AssetService {
     }
   }
 
+  async fetchQuote(ticker) {
+    try {
+      const response = await fetch(`${this.apiBaseUrl}/finance/quote/${ticker}`);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return await response.json();
+    } catch (error) {
+      console.error('Failed to fetch quote:', error);
+      throw error;
+    }
+  }
+
   async updateFavouriteStatus(assetId, isFavourite) {
     try {
       const response = await fetch(`${this.apiBaseUrl}/assets/favourite`, {
