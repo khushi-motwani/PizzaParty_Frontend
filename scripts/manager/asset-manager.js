@@ -72,12 +72,17 @@ class AssetManager {
   displayAssetDetails(quote) {
     const priceChange = quote.price - quote.previous_close;
     const priceChangePercent = ((priceChange / quote.previous_close) * 100).toFixed(2);
+    const isPositive = priceChange >= 0;
 
     document.getElementById('assetPrice').textContent = `$ ${quote.price.toFixed(2)}`;
-    document.getElementById('assetTodayChange').textContent = `${priceChange >= 0 ? '+' : ''}$ ${priceChange.toFixed(2)}`;
 
-    const percentageElement = document.getElementById('assetTodayChange').nextElementSibling;
-    percentageElement.textContent = `${priceChange >= 0 ? '+' : ''}${priceChangePercent}%`;
+    const changeElement = document.getElementById('assetTodayChange');
+    changeElement.textContent = `${isPositive ? '+' : ''}$ ${priceChange.toFixed(2)}`;
+    changeElement.className = `font-semibold ${isPositive ? 'text-success' : 'text-accent'}`;
+
+    const percentageElement = changeElement.nextElementSibling;
+    percentageElement.textContent = `${isPositive ? '+' : ''}${priceChangePercent}%`;
+    percentageElement.className = `text-xs mt-1 ${isPositive ? 'text-success' : 'text-accent'}`;
   }
 
   showAssetDetailsError(message) {
