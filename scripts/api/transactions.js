@@ -29,6 +29,18 @@ function formatTransaction(trans) {
   };
 }
 
+export function createDeposit(trans) {
+    return apiRequest("/transactions/create_deposit", {method: "POST", body: JSON.stringify(trans)});
+}
+
+export function updateTransaction(id, updates) {
+    return apiRequest(`/transactions/${id}`, { method: 'PUT', body: JSON.stringify(updates) });
+}
+
+export function deleteTransaction(id) {
+    return apiRequest(`/transactions/${id}`, { method: 'DELETE' });
+}
+
 export async function getTransactions() {
   try {
     const portfolios = await getPortfolios();
