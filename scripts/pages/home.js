@@ -72,31 +72,15 @@ function initializePortfolioSelect() {
     }
 
     selectedPortfolioId = selectedValue;
-    portfolioContent.innerHTML = '';
     portfolioList.classList.remove('hidden');
 
     if (selectedValue === 'all') {
-      portfolios.forEach(portfolio => {
-        const name = portfolio.portfolio_name;
-        const balance = typeof portfolio.portfolio_balance === 'number'
-          ? `$${portfolio.portfolio_balance.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
-          : portfolio.portfolio_balance;
-        portfolioContent.innerHTML += `
-          <div class="text-sm text-secondary mb-3">📍 ${name}</div>
-          <div class="text-lg font-bold text-primary mb-4">${balance}</div>
-        `;
-      });
+      renderPortfoliosList(portfolios);
     } else {
       const portfolio = portfolios.find(p => p.portfolio_id === parseInt(selectedValue));
       if (portfolio) {
-        const name = portfolio.portfolio_name;
-        const balance = typeof portfolio.portfolio_balance === 'number'
-          ? `$${portfolio.portfolio_balance.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
-          : portfolio.portfolio_balance;
-        portfolioContent.innerHTML = `
-          <div class="text-sm text-secondary mb-3">📍 ${name}</div>
-          <div class="text-lg font-bold text-primary">${balance}</div>
-        `;
+        renderPortfoliosList([portfolio]);
+  
       }
     }
 
