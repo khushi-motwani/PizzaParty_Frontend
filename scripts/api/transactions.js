@@ -1,6 +1,32 @@
 import { apiRequest } from './client.js';
 import { getPortfolios } from './portfolios.js';
 
+export async function saveBuyTransaction(transactionData) {
+  try {
+    const response = await apiRequest('/transactions/create_buy', {
+      method: 'POST',
+      body: JSON.stringify(transactionData)
+    });
+    return response;
+  } catch (error) {
+    console.error('Failed to save BUY transaction:', error);
+    throw error;
+  }
+}
+
+export async function saveSellTransaction(transactionData) {
+  try {
+    const response = await apiRequest('/transactions/create_sell', {
+      method: 'POST',
+      body: JSON.stringify(transactionData)
+    });
+    return response;
+  } catch (error) {
+    console.error('Failed to save SELL transaction:', error);
+    throw error;
+  }
+}
+
 export async function getTransactionsByPortfolio(portfolioId) {
   try {
     const data = await apiRequest(`/transactions/portfolio/${portfolioId}/all`);
