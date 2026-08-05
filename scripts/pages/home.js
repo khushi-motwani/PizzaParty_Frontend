@@ -1,5 +1,5 @@
 import { renderTransactions, getFilteredTransactions } from '../render/dashboard.js';
-import { renderPortfolioDropdown } from '../render/portfolios.js';
+import { renderPortfolioDropdown, renderPortfoliosList, formatMonetaryValue } from '../render/portfolios.js';
 import * as transactionApi from '../api/transactions.js';
 import * as portfolioApi from '../api/portfolios.js';
 
@@ -33,6 +33,28 @@ async function loadTransactionsForPortfolio(portfolioId) {
       tbody.innerHTML = '<tr><td colspan="4" class="px-4 py-3 text-center text-secondary">Failed to load transactions</td></tr>';
     }
   }
+}
+
+async function initializePortfolioInfo(portfolios) {
+  let count;
+  let total;
+
+  try {
+    count = await portfolioApi.getPortfolioCount();
+    console.log('Portfolios count:', count);
+  } catch (error) {
+    console.error('Failed to load portfolio count:', error);
+  }
+  try {
+    total = await portfolioApi.getTotalBalance()
+    console.log('Total balance of all portfolios:', total);
+  } catch (error) {
+    console.error('Failed to load total balance:', error);
+  }
+
+  document.getElementById("portfolioCount").innerText = count;
+  document.getElementById("totalBalance").innerText = formatMonetaryValue(total);
+
 }
 
 function initializePortfolioSelect() {
@@ -181,7 +203,8 @@ async function initializeApp() {
     portfolios = [];
   }
 
-  initializePortfolioSelect();
+  initializePortfolioSelect(portfolios);
+  initializePortfolioInfo(portfolios);
   initializeTransactionFilter();
   initializeCharts();
 }
