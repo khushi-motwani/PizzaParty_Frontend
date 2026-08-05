@@ -36,6 +36,9 @@
     font-weight: 400;
     font-style: normal;
   }
+  .asset-selected {
+    background-color: #E9C590 !important;
+  }
 </style>
 </head>
 <body class="bg-page-bg text-secondary">
@@ -57,34 +60,37 @@
   <div class="max-w-7xl mx-auto">
     <div class="px-10 py-8">
 
-    <div class="grid grid-cols-3 gap-6">
+    <div class="grid grid-cols-2 gap-6">
 
-      <!-- ASSET / FAVOURITES LIST -->
-      <div class="border-2 border-secondary bg-white p-6 rounded-xl">
-        <div class="flex gap-0 mb-4 overflow-hidden rounded-lg">
-          <button id="assetTab" class="flex-1 px-4 py-2 border-r border-secondary bg-secondary text-white font-bold text-sm active">Asset</button>
-          <button id="favouritesTab" class="flex-1 px-4 py-2 bg-white text-secondary font-bold text-sm hover:bg-gray-50">Favourites</button>
+      <!-- LEFT SECTION: ASSET LIST + ASSET DETAILS -->
+      <div class="flex flex-col gap-6 h-screen">
+        <!-- ASSET / FAVOURITES LIST -->
+        <div class="border-2 border-secondary bg-white p-6 rounded-xl flex flex-col" style="height: 300px;">
+          <div class="flex gap-0 mb-4 overflow-hidden rounded-lg">
+            <button id="assetTab" class="flex-1 px-4 py-2 border-r border-secondary bg-secondary text-white font-bold text-sm active">Asset</button>
+            <button id="favouritesTab" class="flex-1 px-4 py-2 bg-white text-secondary font-bold text-sm hover:bg-gray-50">Favourites</button>
+          </div>
+          <input type="text" id="assetSearch" placeholder="Search Asset" class="w-full px-3 py-2 border-2 border-secondary text-secondary text-sm mb-4 bg-white rounded-lg">
+          <ul id="assetList" class="space-y-1 overflow-y-auto pr-2 flex-1">
+            <!-- Assets will be loaded dynamically here -->
+          </ul>
         </div>
-        <input type="text" id="assetSearch" placeholder="Search Asset" class="w-full px-3 py-2 border-2 border-secondary text-secondary text-sm mb-4 bg-white rounded-lg">
-        <ul id="assetList" class="space-y-1 h-96 overflow-y-auto pr-2">
-          <!-- Assets will be loaded dynamically here -->
-        </ul>
+
+        <!-- ASSET DETAILS -->
+        <div class="border-2 border-secondary bg-white p-6 rounded-xl flex-1 flex flex-col">
+          <div class="text-xs text-secondary opacity-70 tracking-wide font-bold mb-4 michroma-regular">ASSET DETAILS</div>
+          <div class="flex gap-0 mb-4 overflow-hidden rounded-lg">
+            <button class="tf-btn flex-1 px-3 py-2 border-r border-secondary bg-secondary text-white font-bold text-sm active" data-range="1W">1W</button>
+            <button class="tf-btn flex-1 px-3 py-2 border-r border-secondary bg-white text-secondary font-bold text-sm hover:bg-gray-50" data-range="1M">1M</button>
+            <button class="tf-btn flex-1 px-3 py-2 bg-white text-secondary font-bold text-sm hover:bg-gray-50" data-range="1Y">1Y</button>
+          </div>
+          <div class="w-full flex-1">
+            <canvas id="assetChart"></canvas>
+          </div>
+        </div>
       </div>
 
-      <!-- ASSET DETAILS -->
-      <div class="border-2 border-secondary bg-white p-6 rounded-xl">
-        <div class="text-xs text-secondary opacity-70 tracking-wide font-bold mb-4 michroma-regular">ASSET DETAILS</div>
-        <div class="flex gap-0 mb-4 overflow-hidden rounded-lg">
-          <button class="tf-btn flex-1 px-3 py-2 border-r border-secondary bg-secondary text-white font-bold text-sm active" data-range="1W">1W</button>
-          <button class="tf-btn flex-1 px-3 py-2 border-r border-secondary bg-white text-secondary font-bold text-sm hover:bg-gray-50" data-range="1M">1M</button>
-          <button class="tf-btn flex-1 px-3 py-2 bg-white text-secondary font-bold text-sm hover:bg-gray-50" data-range="1Y">1Y</button>
-        </div>
-        <div class="w-full h-48">
-          <canvas id="assetChart"></canvas>
-        </div>
-      </div>
-
-      <!-- ASSET PRICE + ORDER -->
+      <!-- RIGHT SECTION: ASSET PRICE + ORDER -->
       <div>
         <div class="border-2 border-secondary bg-white p-6 rounded-xl mb-6">
           <div class="text-xs text-secondary opacity-70 tracking-wide font-bold mb-4 michroma-regular">ASSET PRICE</div>

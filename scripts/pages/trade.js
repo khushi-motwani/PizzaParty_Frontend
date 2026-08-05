@@ -42,6 +42,14 @@ async function initialize() {
 function renderAssetList() {
   const displayAssets = getDisplayAssets();
   assetRender.renderAssetList(displayAssets, favouriteAssets);
+
+  // Reapply selected class to currentAssetId if it exists in the list
+  if (currentAssetId) {
+    const selectedElement = document.querySelector(`div[data-asset-id="${currentAssetId}"]`);
+    if (selectedElement) {
+      selectedElement.classList.add('asset-selected');
+    }
+  }
 }
 
 async function setTab(tab) {
@@ -148,6 +156,12 @@ async function loadDefaultAssetDetails() {
     currentAssetId = defaultAssetId;
     await selectAsset(defaultAssetId);
     await updateChart(defaultAssetId, currentTimeframe);
+
+    // Highlight the default asset
+    const defaultAssetElement = document.querySelector(`div[data-asset-id="${defaultAssetId}"]`);
+    if (defaultAssetElement) {
+      defaultAssetElement.classList.add('asset-selected');
+    }
   }
 }
 
@@ -191,6 +205,15 @@ function initializeApp() {
     const div = e.target.closest('div[data-asset-id]');
     if (!div) return;
     const assetId = div.dataset.assetId;
+
+    // Remove selected class from all assets
+    document.querySelectorAll('div[data-asset-id]').forEach(el => {
+      el.classList.remove('asset-selected');
+    });
+
+    // Add selected class to clicked asset
+    div.classList.add('asset-selected');
+
     currentAssetId = assetId;
     await selectAsset(assetId);
     await updateChart(assetId, currentTimeframe);
