@@ -1,14 +1,102 @@
-// Configuration
-const CONFIG = {
-  API_BASE_URL: 'http://127.0.0.1:5000'
-};
+import * as assetApi from '../api/assets.js';
+import * as assetRender from '../render/assets.js';
 
-// Initialize app only once
-let assetManager = null;
-let initialized = false;
+let allAssets = [];
+let favouriteAssets = [];
+let selectedAsset = null;
+let currentTab = 'asset';
+let searchQuery = '';
 let assetChart = null;
 let currentAssetId = null;
 let currentTimeframe = '1W';
+
+function filterAssets(assets, query) {
+  if (!query.trim()) return assets;
+  const lowerQuery = query.toLowerCase();
+  return assets.filter(asset =>
+    asset.asset_name.toLowerCase().includes(lowerQuery) ||
+    asset.asset_id.toLowerCase().includes(lowerQuery)
+  );
+}
+
+function getDisplayAssets() {
+  const assets = currentTab === 'asset' ? allAssets : favouriteAssets;
+  return filterAssets(assets, searchQuery);
+}
+
+async function loadAssets() {
+  allAssets = await assetApi.fetchAllAssets();
+  favouriteAssets = await assetApi.fetchFavouriteAssets();
+}
+
+async function initialize() {
+  try {
+    assetRender.showLoadingState();
+    await loadAssets();
+    renderAssetList();
+  } catch (error) {
+    assetRender.showErrorState(error.message);
+  }
+}
+
+function renderAssetList() {
+  const displayAssets = getDisplayAssets();
+  assetRender.renderAssetList(displayAssets, favouriteAssets);
+}
+
+async function setTab(tab) {
+  currentTab = tab;
+  searchQuery = '';
+  document.getElementById('assetSearch').value = '';
+
+  if (tab === 'favourites') {
+    try {
+      favouriteAssets = await assetApi.fetchFavouriteAssets();
+    } catch (error) {
+      console.error('Failed to load favourite assets:', error);
+    }
+  }
+
+  renderAssetList();
+}
+
+function setSearchQuery(query) {
+  searchQuery = query;
+  renderAssetList();
+}
+
+async function selectAsset(assetId) {
+  try {
+    selectedAsset = allAssets.find(a => a.asset_id === assetId);
+    const quote = await assetApi.fetchQuote(assetId);
+    assetRender.displayAssetDetails(quote);
+  } catch (error) {
+    console.error('Failed to select asset:', error);
+    assetRender.showAssetDetailsError(error.message);
+  }
+}
+
+async function toggleFavourite(assetId) {
+  const asset = allAssets.find(a => a.asset_id === assetId);
+  if (!asset) return;
+
+  const isFavourite = favouriteAssets.some(a => a.asset_id === assetId);
+  const newStatus = !isFavourite;
+
+  try {
+    await assetApi.updateFavouriteStatus(assetId, newStatus);
+
+    if (newStatus) {
+      favouriteAssets.push(asset);
+    } else {
+      favouriteAssets = favouriteAssets.filter(a => a.asset_id !== assetId);
+    }
+
+    renderAssetList();
+  } catch (error) {
+    console.error('Failed to update favourite status:', error);
+  }
+}
 
 function getDateRange(timeframe) {
   const today = new Date();
@@ -38,7 +126,7 @@ function getDateRange(timeframe) {
 async function updateChart(assetId, timeframe) {
   try {
     const dateRange = getDateRange(timeframe);
-    const history = await assetManager.assetService.fetchHistory(assetId, dateRange.start, dateRange.end);
+    const history = await assetApi.fetchHistory(assetId, dateRange.start, dateRange.end);
 
     if (history.bars && history.bars.length > 0) {
       const labels = history.bars.map(bar => bar.date);
@@ -55,35 +143,39 @@ async function updateChart(assetId, timeframe) {
 }
 
 async function loadDefaultAssetDetails() {
-  if (assetManager.allAssets.length > 0) {
-    const defaultAssetId = assetManager.allAssets[0].asset_id;
+  if (allAssets.length > 0) {
+    const defaultAssetId = allAssets[0].asset_id;
     currentAssetId = defaultAssetId;
-    await assetManager.selectAsset(defaultAssetId);
+    await selectAsset(defaultAssetId);
     await updateChart(defaultAssetId, currentTimeframe);
   }
 }
 
+function updateTabUI(activeTabId) {
+  const tabs = [document.getElementById('assetTab'), document.getElementById('favouritesTab')];
+  tabs.forEach(tab => {
+    tab.classList.remove('bg-secondary', 'text-white');
+    tab.classList.add('bg-white', 'text-secondary');
+  });
+  document.getElementById(activeTabId).classList.add('bg-secondary', 'text-white');
+  document.getElementById(activeTabId).classList.remove('bg-white', 'text-secondary');
+}
+
 function initializeApp() {
-  if (initialized) return;
-  initialized = true;
-
-  const assetService = new AssetService(CONFIG.API_BASE_URL);
-  assetManager = new AssetManager(assetService);
-
   // Tab switching
   document.getElementById('assetTab').addEventListener('click', () => {
     updateTabUI('assetTab');
-    assetManager.setTab('asset');
+    setTab('asset');
   });
 
   document.getElementById('favouritesTab').addEventListener('click', () => {
     updateTabUI('favouritesTab');
-    assetManager.setTab('favourites');
+    setTab('favourites');
   });
 
   // Search functionality
   document.getElementById('assetSearch').addEventListener('input', (e) => {
-    assetManager.setSearchQuery(e.target.value);
+    setSearchQuery(e.target.value);
   });
 
   // Asset list click handler
@@ -92,7 +184,7 @@ function initializeApp() {
     if (favoriteBtn) {
       e.stopPropagation();
       const assetId = favoriteBtn.dataset.assetId;
-      assetManager.toggleFavourite(assetId);
+      toggleFavourite(assetId);
       return;
     }
 
@@ -100,7 +192,7 @@ function initializeApp() {
     if (!div) return;
     const assetId = div.dataset.assetId;
     currentAssetId = assetId;
-    await assetManager.selectAsset(assetId);
+    await selectAsset(assetId);
     await updateChart(assetId, currentTimeframe);
   });
 
@@ -179,22 +271,11 @@ function initializeApp() {
   });
 
   // Load assets and then load first asset details
-  assetManager.initialize().then(() => {
+  initialize().then(() => {
     loadDefaultAssetDetails();
   });
 }
 
-function updateTabUI(activeTabId) {
-  const tabs = [document.getElementById('assetTab'), document.getElementById('favouritesTab')];
-  tabs.forEach(tab => {
-    tab.classList.remove('bg-secondary', 'text-white');
-    tab.classList.add('bg-white', 'text-secondary');
-  });
-  document.getElementById(activeTabId).classList.add('bg-secondary', 'text-white');
-  document.getElementById(activeTabId).classList.remove('bg-white', 'text-secondary');
-}
-
-// Start the app when DOM is ready
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', initializeApp);
 } else {
