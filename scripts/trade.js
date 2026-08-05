@@ -6,6 +6,62 @@ const CONFIG = {
 // Initialize app only once
 let assetManager = null;
 let initialized = false;
+let assetChart = null;
+let currentAssetId = null;
+let currentTimeframe = '1W';
+
+function getDateRange(timeframe) {
+  const today = new Date();
+  const start = new Date();
+
+  switch (timeframe) {
+    case '1D':
+      start.setDate(today.getDate() - 1);
+      break;
+    case '1W':
+      start.setDate(today.getDate() - 7);
+      break;
+    case '1M':
+      start.setMonth(today.getMonth() - 1);
+      break;
+    case '1Y':
+      start.setFullYear(today.getFullYear() - 1);
+      break;
+  }
+
+  return {
+    start: start.toISOString().split('T')[0],
+    end: today.toISOString().split('T')[0]
+  };
+}
+
+async function updateChart(assetId, timeframe) {
+  try {
+    const dateRange = getDateRange(timeframe);
+    const history = await assetManager.assetService.fetchHistory(assetId, dateRange.start, dateRange.end);
+
+    if (history.bars && history.bars.length > 0) {
+      const labels = history.bars.map(bar => bar.date);
+      const closes = history.bars.map(bar => bar.close);
+
+      assetChart.data.labels = labels;
+      assetChart.data.datasets[0].label = `${assetId} Price`;
+      assetChart.data.datasets[0].data = closes;
+      assetChart.update();
+    }
+  } catch (error) {
+    console.error('Failed to update chart:', error);
+  }
+}
+
+async function loadDefaultAssetDetails() {
+  if (assetManager.allAssets.length > 0) {
+    const defaultAssetId = assetManager.allAssets[0].asset_id;
+    currentAssetId = defaultAssetId;
+    await assetManager.selectAsset(defaultAssetId);
+    await updateChart(defaultAssetId, currentTimeframe);
+  }
+}
 
 function initializeApp() {
   if (initialized) return;
@@ -31,7 +87,7 @@ function initializeApp() {
   });
 
   // Asset list click handler
-  document.getElementById('assetList').addEventListener('click', (e) => {
+  document.getElementById('assetList').addEventListener('click', async (e) => {
     const favoriteBtn = e.target.closest('.favorite-btn');
     if (favoriteBtn) {
       e.stopPropagation();
@@ -43,19 +99,24 @@ function initializeApp() {
     const div = e.target.closest('div[data-asset-id]');
     if (!div) return;
     const assetId = div.dataset.assetId;
-    assetManager.selectAsset(assetId);
+    currentAssetId = assetId;
+    await assetManager.selectAsset(assetId);
+    await updateChart(assetId, currentTimeframe);
   });
 
   // Timeframe selection
   document.querySelectorAll('.tf-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', async () => {
       document.querySelectorAll('.tf-btn').forEach(b => {
         b.classList.remove('bg-secondary', 'text-white');
         b.classList.add('bg-white', 'text-secondary');
       });
       btn.classList.add('bg-secondary', 'text-white');
       btn.classList.remove('bg-white', 'text-secondary');
-      console.log('Timeframe selected:', btn.dataset.range);
+      currentTimeframe = btn.dataset.range;
+      if (currentAssetId) {
+        await updateChart(currentAssetId, currentTimeframe);
+      }
     });
   });
 
@@ -78,15 +139,15 @@ function initializeApp() {
     console.log('Confirm order clicked');
   });
 
-  // Asset Chart with dummy data
+  // Asset Chart
   const assetCtx = document.getElementById('assetChart').getContext('2d');
-  new Chart(assetCtx, {
+  assetChart = new Chart(assetCtx, {
     type: 'line',
     data: {
-      labels: ['9am', '10am', '11am', '12pm', '1pm', '2pm', '3pm', '4pm'],
+      labels: [],
       datasets: [{
-        label: 'AAPL Price',
-        data: [115.23, 116.50, 115.87, 118.32, 121.45, 120.98, 123.45, 123.78],
+        label: 'Asset Price',
+        data: [],
         borderColor: '#D76E25',
         backgroundColor: 'rgba(215, 110, 37, 0.1)',
         tension: 0.4,
@@ -94,7 +155,7 @@ function initializeApp() {
         pointBackgroundColor: '#D76E25',
         pointBorderColor: '#fff',
         pointBorderWidth: 2,
-        pointRadius: 5
+        pointRadius: 3
       }]
     },
     options: {
@@ -117,8 +178,10 @@ function initializeApp() {
     }
   });
 
-  // Load assets
-  assetManager.initialize();
+  // Load assets and then load first asset details
+  assetManager.initialize().then(() => {
+    loadDefaultAssetDetails();
+  });
 }
 
 function updateTabUI(activeTabId) {
