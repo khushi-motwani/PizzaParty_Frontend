@@ -9,10 +9,16 @@ export function formatMonetaryValue(value) {
 export function renderPortfolioDropdown(portfolios) {
   const select = document.querySelector("#portfolioSelect");
   select.innerHTML = '<option value="">-- Select a portfolio --</option>';
+
+  const allOption = document.createElement("option");
+  allOption.value = 'all';
+  allOption.textContent = 'All Portfolios';
+  select.appendChild(allOption);
+
   portfolios.forEach(portfolio => {
     const option = document.createElement("option");
-    option.value = portfolio.id;
-    option.textContent = portfolio.name;
+    option.value = portfolio.portfolio_id;
+    option.textContent = portfolio.portfolio_name;
     select.appendChild(option);
   });
 }

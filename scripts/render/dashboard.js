@@ -5,14 +5,31 @@ const typeColors = {
   withdrawal: { bg: 'bg-accent', label: 'WITHDRAWAL' }
 };
 
+function getTypeInfo(type) {
+  const normalized = type.toLowerCase();
+  return typeColors[normalized] || { bg: 'bg-secondary', label: normalized.toUpperCase() };
+}
+
 export function getFilteredTransactions(transactions, currentFilter) {
   if (currentFilter === 'all') {
     return transactions;
   }
-  return transactions.filter(t => t.type === currentFilter);
+  return transactions.filter(t => t.type.toLowerCase() === currentFilter.toLowerCase());
 }
 
 export function renderTransactions(transactions, currentFilter, currentPage, itemsPerPage) {
+  if (!transactions || transactions.length === 0) {
+    const tbody = document.getElementById('transactionTableBody');
+    if (tbody) {
+      tbody.innerHTML = '<tr><td colspan="4" class="px-4 py-3 text-center text-secondary">No transactions found</td></tr>';
+    }
+    document.getElementById('currentPage').textContent = 1;
+    document.getElementById('totalPages').textContent = 0;
+    document.getElementById('prevBtn').disabled = true;
+    document.getElementById('nextBtn').disabled = true;
+    return;
+  }
+
   const filtered = getFilteredTransactions(transactions, currentFilter);
   const totalPages = Math.ceil(filtered.length / itemsPerPage);
   const startIdx = (currentPage - 1) * itemsPerPage;
@@ -20,9 +37,14 @@ export function renderTransactions(transactions, currentFilter, currentPage, ite
   const pageTransactions = filtered.slice(startIdx, endIdx);
 
   const tbody = document.getElementById('transactionTableBody');
-  tbody.innerHTML = pageTransactions.map(t => {
-    const typeInfo = typeColors[t.type];
-    const isLastRow = pageTransactions.indexOf(t) === pageTransactions.length - 1;
+  if (!tbody) {
+    console.error('Transaction table body element not found');
+    return;
+  }
+
+  tbody.innerHTML = pageTransactions.map((t, index) => {
+    const typeInfo = getTypeInfo(t.type);
+    const isLastRow = index === pageTransactions.length - 1;
     return `
       <tr class="bg-white hover:bg-gray-50 transition" style="${isLastRow ? '' : 'border-bottom: 1px solid #e5e7eb;'}">
         <td class="px-4 py-3 text-secondary">${t.date}</td>

@@ -1,51 +1,84 @@
 import { renderTransactions, getFilteredTransactions } from '../render/dashboard.js';
+import { renderPortfolioDropdown } from '../render/portfolios.js';
+import * as transactionApi from '../api/transactions.js';
+import * as portfolioApi from '../api/portfolios.js';
 
-const portfolios = {
-  'portfolio-a': { name: 'Portfolio A', balance: '$85,230.50' },
-  'portfolio-b': { name: 'Portfolio B', balance: '$38,226.28' },
-  'crypto': { name: 'Crypto Holdings', balance: '$0.00' }
-};
-
-const transactions = [
-  { date: '2026-08-01', type: 'buy', asset: 'AAPL', amount: '+$5,230.00' },
-  { date: '2026-07-31', type: 'sell', asset: 'TSLA', amount: '-$3,150.50' },
-  { date: '2026-07-30', type: 'deposit', asset: 'USD', amount: '+$10,000.00' },
-  { date: '2026-07-29', type: 'buy', asset: 'VOO', amount: '+$2,500.00' },
-  { date: '2026-07-28', type: 'sell', asset: 'MSFT', amount: '-$1,234.78' }
-];
+let portfolios = [];
+let transactions = [];
+let selectedPortfolioId = null;
 
 let currentFilter = 'all';
 let currentPage = 1;
 const itemsPerPage = 5;
 
+async function loadTransactionsForPortfolio(portfolioId) {
+  try {
+    currentPage = 1;
+    currentFilter = 'all';
+    document.getElementById('transactionFilter').value = 'all';
+
+    if (portfolioId === 'all') {
+      transactions = await transactionApi.getTransactions();
+    } else {
+      const data = await transactionApi.getTransactionsByPortfolio(portfolioId);
+      transactions = data;
+    }
+    console.log('Transactions loaded:', transactions);
+    renderTransactions(transactions, currentFilter, currentPage, itemsPerPage);
+  } catch (error) {
+    console.error('Failed to load transactions for portfolio:', error);
+    transactions = [];
+    const tbody = document.getElementById('transactionTableBody');
+    if (tbody) {
+      tbody.innerHTML = '<tr><td colspan="4" class="px-4 py-3 text-center text-secondary">Failed to load transactions</td></tr>';
+    }
+  }
+}
+
 function initializePortfolioSelect() {
-  document.getElementById('portfolioSelect').addEventListener('change', (e) => {
+  renderPortfolioDropdown(portfolios);
+
+  document.getElementById('portfolioSelect').addEventListener('change', async (e) => {
     const portfolioList = document.getElementById('portfolioList');
     const portfolioContent = document.getElementById('portfolioContent');
     const selectedValue = e.target.value;
 
     if (!selectedValue) {
       portfolioList.classList.add('hidden');
+      selectedPortfolioId = null;
       return;
     }
 
+    selectedPortfolioId = selectedValue;
     portfolioContent.innerHTML = '';
     portfolioList.classList.remove('hidden');
 
     if (selectedValue === 'all') {
-      Object.entries(portfolios).forEach(([key, data]) => {
+      portfolios.forEach(portfolio => {
+        const name = portfolio.portfolio_name;
+        const balance = typeof portfolio.portfolio_balance === 'number'
+          ? `$${portfolio.portfolio_balance.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+          : portfolio.portfolio_balance;
         portfolioContent.innerHTML += `
-          <div class="text-sm text-secondary mb-3">📍 ${data.name}</div>
-          <div class="text-lg font-bold text-primary mb-4">${data.balance}</div>
+          <div class="text-sm text-secondary mb-3">📍 ${name}</div>
+          <div class="text-lg font-bold text-primary mb-4">${balance}</div>
         `;
       });
     } else {
-      const portfolio = portfolios[selectedValue];
-      portfolioContent.innerHTML = `
-        <div class="text-sm text-secondary mb-3">📍 ${portfolio.name}</div>
-        <div class="text-lg font-bold text-primary">${portfolio.balance}</div>
-      `;
+      const portfolio = portfolios.find(p => p.portfolio_id === parseInt(selectedValue));
+      if (portfolio) {
+        const name = portfolio.portfolio_name;
+        const balance = typeof portfolio.portfolio_balance === 'number'
+          ? `$${portfolio.portfolio_balance.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+          : portfolio.portfolio_balance;
+        portfolioContent.innerHTML = `
+          <div class="text-sm text-secondary mb-3">📍 ${name}</div>
+          <div class="text-lg font-bold text-primary">${balance}</div>
+        `;
+      }
     }
+
+    await loadTransactionsForPortfolio(selectedValue === 'all' ? 'all' : parseInt(selectedValue));
   });
 }
 
@@ -139,7 +172,15 @@ function initializeCharts() {
   });
 }
 
-function initializeApp() {
+async function initializeApp() {
+  try {
+    portfolios = await portfolioApi.getPortfolios();
+    console.log('Portfolios loaded:', portfolios);
+  } catch (error) {
+    console.error('Failed to load portfolios:', error);
+    portfolios = [];
+  }
+
   initializePortfolioSelect();
   initializeTransactionFilter();
   initializeCharts();
