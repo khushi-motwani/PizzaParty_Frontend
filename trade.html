@@ -13,35 +13,48 @@
           secondary: '#9D5826',
           accent: '#9C2913',
           success: '#30983E',
-          cream: '#E9C590'
+          cream: '#E9C590',
+          'light-cream': '#F1D7B2',
+          'page-bg': '#F6E7D1'
         }
       }
     }
   }
 </script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Itim&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" rel="stylesheet">
 <style>
-  body { background-color: #E9C590; }
+  body { background-color: #F1D7B2; }
+  .itim-regular {
+    font-family: "Itim", cursive;
+    font-weight: 400;
+    font-style: normal;
+  }
+  .michroma-regular {
+    font-family: "Michroma", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
 </style>
 </head>
-<body class="bg-cream text-secondary">
+<body class="bg-page-bg text-secondary">
 
 <div class="min-h-screen w-full">
+  <!-- HEADER -->
+  <header class="bg-light-cream border-b-2 border-secondary px-10 py-4 flex justify-between items-center">
+    <div class="flex items-center gap-6">
+      <img src="logo.png" alt="Logo" class="w-32 h-32 rounded-lg">
+      <h1 class="text-4xl font-light text-secondary itim-regular">PIZZA PLATFORM</h1>
+    </div>
+    <div class="text-2xl font-semibold text-secondary michroma-regular">Trade &amp; Watch</div>
+    <nav class="flex gap-2">
+      <a href="home.html" class="px-8 py-3 border-2 border-secondary bg-white text-secondary text-base font-semibold rounded-lg hover:bg-cream transition">HOME</a>
+      <a href="trade.html" class="px-8 py-3 border-2 border-secondary bg-primary text-white text-base font-semibold rounded-lg hover:bg-accent transition">TRADE</a>
+    </nav>
+  </header>
+
   <div class="max-w-7xl mx-auto">
-
-    <!-- HEADER -->
-    <header class="bg-white border-b-2 border-secondary px-10 py-6 flex justify-between items-center">
-      <div class="flex items-center gap-6">
-        <div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center text-white text-2xl font-bold">🍕</div>
-        <h1 class="text-3xl font-light text-secondary">PIZZA PLATFORM</h1>
-      </div>
-      <div class="text-sm font-semibold text-secondary">Trade &amp; Watch</div>
-      <nav class="flex gap-2">
-        <a href="home.html" class="px-6 py-2 border-2 border-secondary bg-white text-secondary text-sm font-semibold rounded-lg hover:bg-cream transition">HOME</a>
-        <a href="trade.html" class="px-6 py-2 border-2 border-secondary bg-primary text-white text-sm font-semibold rounded-lg hover:bg-accent transition">TRADE</a>
-      </nav>
-    </header>
-
     <div class="px-10 py-8">
 
     <div class="grid grid-cols-3 gap-6">
@@ -60,7 +73,7 @@
 
       <!-- ASSET DETAILS -->
       <div class="border-2 border-secondary bg-white p-6 rounded-xl">
-        <div class="text-xs text-secondary opacity-70 tracking-wide font-semibold mb-4">ASSET DETAILS</div>
+        <div class="text-xs text-secondary opacity-70 tracking-wide font-bold mb-4 michroma-regular">ASSET DETAILS</div>
         <div class="flex gap-0 mb-4 overflow-hidden rounded-lg">
           <button class="tf-btn flex-1 px-3 py-2 border-r border-secondary bg-secondary text-white font-bold text-sm active" data-range="1W">1W</button>
           <button class="tf-btn flex-1 px-3 py-2 border-r border-secondary bg-white text-secondary font-bold text-sm hover:bg-gray-50" data-range="1M">1M</button>
@@ -74,7 +87,7 @@
       <!-- ASSET PRICE + ORDER -->
       <div>
         <div class="border-2 border-secondary bg-white p-6 rounded-xl mb-6">
-          <div class="text-xs text-secondary opacity-70 tracking-wide font-semibold mb-4">ASSET PRICE</div>
+          <div class="text-xs text-secondary opacity-70 tracking-wide font-bold mb-4 michroma-regular">ASSET PRICE</div>
           <div class="flex justify-between items-start">
             <span id="assetPrice" class="text-4xl font-bold text-accent">$ 123.78</span>
             <div class="text-right text-sm">
@@ -86,7 +99,7 @@
         </div>
 
         <div class="border-2 border-secondary bg-white p-6 rounded-xl">
-          <div class="text-xs text-secondary opacity-70 tracking-wide font-semibold mb-4">ORDER</div>
+          <div class="text-xs text-secondary opacity-70 tracking-wide font-bold mb-4 michroma-regular">ORDER</div>
 
           <div class="flex items-center justify-between mb-4">
             <label for="orderPortfolio" class="text-sm">Portfolio</label>
