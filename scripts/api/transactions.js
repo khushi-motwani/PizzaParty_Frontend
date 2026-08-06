@@ -1,6 +1,32 @@
 import { apiRequest } from './client.js';
 import { getPortfolios } from './portfolios.js';
 
+export async function saveBuyTransaction(transactionData) {
+  try {
+    const response = await apiRequest('/transactions/create_buy', {
+      method: 'POST',
+      body: JSON.stringify(transactionData)
+    });
+    return response;
+  } catch (error) {
+    console.error('Failed to save BUY transaction:', error);
+    throw error;
+  }
+}
+
+export async function saveSellTransaction(transactionData) {
+  try {
+    const response = await apiRequest('/transactions/create_sell', {
+      method: 'POST',
+      body: JSON.stringify(transactionData)
+    });
+    return response;
+  } catch (error) {
+    console.error('Failed to save SELL transaction:', error);
+    throw error;
+  }
+}
+
 export async function getTransactionsByPortfolio(portfolioId) {
   try {
     const data = await apiRequest(`/transactions/portfolio/${portfolioId}/all`);
@@ -27,6 +53,34 @@ function formatTransaction(trans) {
     balance: trans.balance_after_transaction,
     amount: `${isPositive ? '+' : '-'}$${Math.abs(amount).toFixed(2)}`
   };
+}
+
+export function createDeposit(transactionData) {
+    return apiRequest("/transactions/create_deposit", {
+        method: "POST",
+        body: JSON.stringify({
+            portfolio_id: transactionData.portfolio_id,
+            amount: transactionData.amount
+        })
+    });
+}
+
+export function createWithdrawal(transactionData) {
+    return apiRequest("/transactions/create_withdrawal", {
+        method: "POST",
+        body: JSON.stringify({
+            portfolio_id: transactionData.portfolio_id,
+            amount: transactionData.amount
+        })
+    });
+}
+
+export function updateTransaction(id, updates) {
+    return apiRequest(`/transactions/${id}`, { method: 'PUT', body: JSON.stringify(updates) });
+}
+
+export function deleteTransaction(id) {
+    return apiRequest(`/transactions/${id}`, { method: 'DELETE' });
 }
 
 export async function getTransactions() {

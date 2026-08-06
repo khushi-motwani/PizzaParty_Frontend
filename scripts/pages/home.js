@@ -1,5 +1,5 @@
 import { renderTransactions, getFilteredTransactions } from '../render/dashboard.js';
-import { renderPortfolioDropdown } from '../render/portfolios.js';
+import { renderPortfolioDropdown, renderPortfoliosList, formatMonetaryValue } from '../render/portfolios.js';
 import * as transactionApi from '../api/transactions.js';
 import * as portfolioApi from '../api/portfolios.js';
 
@@ -11,7 +11,22 @@ let currentFilter = 'all';
 let currentPage = 1;
 const itemsPerPage = 5;
 
-async function loadTransactionsForPortfolio(portfolioId) {
+export function getSelectedPortfolioId() {
+  return selectedPortfolioId;
+}
+
+export async function refreshPortfolios() {
+  try {
+    portfolios = await portfolioApi.getPortfolios();
+    console.log('Portfolios refreshed:', portfolios);
+    return portfolios;
+  } catch (error) {
+    console.error('Failed to refresh portfolios:', error);
+    return portfolios;
+  }
+}
+
+export async function loadTransactionsForPortfolio(portfolioId) {
   try {
     currentPage = 1;
     currentFilter = 'all';
@@ -35,6 +50,28 @@ async function loadTransactionsForPortfolio(portfolioId) {
   }
 }
 
+export async function initializePortfolioInfo(portfolios) {
+  let count;
+  let total;
+
+  try {
+    count = await portfolioApi.getPortfolioCount();
+    console.log('Portfolios count:', count);
+  } catch (error) {
+    console.error('Failed to load portfolio count:', error);
+  }
+  try {
+    total = await portfolioApi.getTotalBalance()
+    console.log('Total balance of all portfolios:', total);
+  } catch (error) {
+    console.error('Failed to load total balance:', error);
+  }
+
+  document.getElementById("portfolioCount").innerText = count;
+  document.getElementById("totalBalance").innerText = formatMonetaryValue(total);
+
+}
+
 function initializePortfolioSelect() {
   renderPortfolioDropdown(portfolios);
 
@@ -50,31 +87,15 @@ function initializePortfolioSelect() {
     }
 
     selectedPortfolioId = selectedValue;
-    portfolioContent.innerHTML = '';
     portfolioList.classList.remove('hidden');
 
     if (selectedValue === 'all') {
-      portfolios.forEach(portfolio => {
-        const name = portfolio.portfolio_name;
-        const balance = typeof portfolio.portfolio_balance === 'number'
-          ? `$${portfolio.portfolio_balance.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
-          : portfolio.portfolio_balance;
-        portfolioContent.innerHTML += `
-          <div class="text-sm text-secondary mb-3">📍 ${name}</div>
-          <div class="text-lg font-bold text-primary mb-4">${balance}</div>
-        `;
-      });
+      renderPortfoliosList(portfolios);
     } else {
       const portfolio = portfolios.find(p => p.portfolio_id === parseInt(selectedValue));
       if (portfolio) {
-        const name = portfolio.portfolio_name;
-        const balance = typeof portfolio.portfolio_balance === 'number'
-          ? `$${portfolio.portfolio_balance.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
-          : portfolio.portfolio_balance;
-        portfolioContent.innerHTML = `
-          <div class="text-sm text-secondary mb-3">📍 ${name}</div>
-          <div class="text-lg font-bold text-primary">${balance}</div>
-        `;
+        renderPortfoliosList([portfolio]);
+  
       }
     }
 
@@ -181,7 +202,8 @@ async function initializeApp() {
     portfolios = [];
   }
 
-  initializePortfolioSelect();
+  initializePortfolioSelect(portfolios);
+  initializePortfolioInfo(portfolios);
   initializeTransactionFilter();
   initializeCharts();
 }

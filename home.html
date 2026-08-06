@@ -88,7 +88,7 @@
         <div class="border-2 border-secondary bg-white p-6 rounded-xl">
           <div class="text-3xl mb-3">💼</div>
           <div class="text-xs text-secondary opacity-70 mb-2 tracking-wide michroma-regular">PORTFOLIOS</div>
-          <span class="text-2xl font-bold text-secondary">2</span>
+          <span id="portfolioCount" class="text-2xl font-bold text-secondary">2</span>
           <div class="text-sm text-secondary mt-1">Active</div>
         </div>
       </div>
@@ -117,7 +117,10 @@
 
     <!-- PORTFOLIO SELECTOR -->
     <div class="mb-8">
-      <div class="text-xs text-secondary opacity-70 mb-3 tracking-wide font-semibold michroma-regular">PORTFOLIOS</div>
+      <div class="flex items-center justify-between mb-3">
+      <div class="text-xs text-secondary opacity-70 tracking-wide font-semibold michroma-regular">PORTFOLIOS</div>
+      <button type="button" id="addPortfolioBtn" class="px-4 py-2 border-2 border-secondary bg-secondary text-white text-xs font-semibold rounded-lg hover:bg-accent transition">+ ADD PORTFOLIO</button>
+      </div>
       <select id="portfolioSelect" class="w-full px-4 py-3 border-2 border-secondary text-secondary text-sm bg-white rounded-xl mb-2">
         <option value="">-- Select a portfolio --</option>
         <option value="all">All Portfolios</option>
@@ -128,6 +131,54 @@
       <div class="border-2 border-secondary min-h-32 p-4 text-sm bg-white rounded-xl hidden" id="portfolioList">
         <div class="font-semibold text-secondary mb-4">Your Portfolios</div>
         <div id="portfolioContent"></div>
+      </div>
+    </div>
+
+    <!-- ADD/EDIT PORTFOLIO MODAL -->
+    <div id="portfolioModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+    <div class="bg-white border-2 border-secondary rounded-xl p-6 w-full max-w-sm">
+        <div id="portfolioModalTitle" class="text-lg font-bold text-secondary mb-4 michroma-regular">
+          Edit Portfolio
+        </div>
+
+        <div id="portfolioMessage" class="mb-4 p-3 rounded-lg hidden text-sm font-semibold" role="alert"></div>
+
+        <form id="portfolioForm">
+          <!-- Portfolio Name -->
+          <div class="mb-4">
+            <label for="portfolioNameInput" class="text-sm text-secondary block mb-1">
+              Portfolio Name
+            </label>
+            <input type="text" id="portfolioNameInput" required class="w-full px-4 py-2 border-2 border-secondary rounded-lg text-secondary text-sm">
+          </div>
+
+          <!-- Deposit / Withdraw -->
+          <div class="mb-4">
+            <label for="transactionType" class="text-sm text-secondary block mb-1">
+              Action
+            </label>
+            <select id="transactionType" class="w-full px-4 py-2 border-2 border-secondary rounded-lg text-secondary text-sm">
+              <option value="deposit">Deposit</option>
+              <option value="withdraw">Withdraw</option>
+            </select>
+          </div>
+
+          <!-- Amount -->
+          <div class="mb-6">
+            <label for="transactionAmount" class="text-sm text-secondary block mb-1">
+              Amount
+            </label>
+            <input type="text" id="transactionAmount" required class="w-full px-4 py-2 border-2 border-secondary rounded-lg text-secondary text-sm">
+          </div>
+          <div class="flex gap-3">
+            <button type="button" id="portfolioModalCancel" class="flex-1 px-4 py-3 border-2 border-secondary text-secondary font-bold text-sm rounded-lg hover:bg-cream transition">
+              Cancel
+          </button>
+            <button type="submit" id="portfolioModalSave" class="flex-1 px-4 py-3 bg-secondary text-white font-bold text-sm rounded-lg hover:bg-accent transition">
+              Save
+            </button>
+          </div>
+        </form>
       </div>
     </div>
 
@@ -168,6 +219,7 @@
   </div>
 </div>
 
+<script> </script>
 <script type="module" src="scripts/pages/home.js"></script>
 
 </body>

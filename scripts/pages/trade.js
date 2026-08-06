@@ -1,4 +1,6 @@
 import * as assetApi from '../api/assets.js';
+import * as transactionApi from '../api/transactions.js';
+import * as portfolioApi from '../api/portfolios.js';
 import * as assetRender from '../render/assets.js';
 
 let allAssets = [];
@@ -9,6 +11,26 @@ let searchQuery = '';
 let assetChart = null;
 let currentAssetId = null;
 let currentTimeframe = '1W';
+let currentAssetPrice = 0;
+
+function showOrderMessage(message, type) {
+  const messageEl = document.getElementById('orderMessage');
+  messageEl.textContent = message;
+  messageEl.classList.remove('hidden', 'bg-success', 'text-white', 'bg-accent');
+
+  if (type === 'success') {
+    messageEl.classList.add('bg-success', 'text-white');
+  } else if (type === 'error') {
+    messageEl.classList.add('bg-accent', 'text-white');
+  }
+
+  messageEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function hideOrderMessage() {
+  const messageEl = document.getElementById('orderMessage');
+  messageEl.classList.add('hidden');
+}
 
 function filterAssets(assets, query) {
   if (!query.trim()) return assets;
@@ -29,10 +51,27 @@ async function loadAssets() {
   favouriteAssets = await assetApi.fetchFavouriteAssets();
 }
 
+async function loadPortfolios() {
+  try {
+    const portfolios = await portfolioApi.getPortfolios();
+    const portfolioSelect = document.getElementById('orderPortfolio');
+    portfolioSelect.innerHTML = '';
+    portfolios.forEach(portfolio => {
+      const option = document.createElement('option');
+      option.value = portfolio.portfolio_id;
+      option.textContent = portfolio.portfolio_name;
+      portfolioSelect.appendChild(option);
+    });
+  } catch (error) {
+    console.error('Failed to load portfolios:', error);
+  }
+}
+
 async function initialize() {
   try {
     assetRender.showLoadingState();
     await loadAssets();
+    await loadPortfolios();
     renderAssetList();
   } catch (error) {
     assetRender.showErrorState(error.message);
@@ -77,6 +116,7 @@ async function selectAsset(assetId) {
   try {
     selectedAsset = allAssets.find(a => a.asset_id === assetId);
     const quote = await assetApi.fetchQuote(assetId);
+    currentAssetPrice = quote.price;
     assetRender.displayAssetDetails(quote);
   } catch (error) {
     console.error('Failed to select asset:', error);
@@ -256,14 +296,76 @@ function initializeApp() {
   const quantityInput = document.getElementById('quantity');
   const orderTotal = document.getElementById('orderTotal');
   quantityInput.addEventListener('input', () => {
-    const assetPricePerUnit = 123.78;
     const qty = parseFloat(quantityInput.value) || 0;
-    orderTotal.textContent = '$ ' + (qty * assetPricePerUnit).toFixed(2);
+    const total = qty * currentAssetPrice;
+    orderTotal.textContent = '$ ' + total.toFixed(2);
   });
 
   // Confirm order
-  document.getElementById('confirmOrder').addEventListener('click', () => {
-    console.log('Confirm order clicked');
+  document.getElementById('confirmOrder').addEventListener('click', async () => {
+    const portfolioSelect = document.getElementById('orderPortfolio');
+    const quantity = parseFloat(document.getElementById('quantity').value);
+    const actionRadios = document.querySelectorAll('input[name="action"]');
+    const selectedAction = Array.from(actionRadios).find(r => r.checked)?.value;
+
+    // Validation
+    if (!currentAssetId) {
+      showOrderMessage('Please select an asset', 'error');
+      return;
+    }
+    if (!portfolioSelect.value) {
+      showOrderMessage('Please select a portfolio', 'error');
+      return;
+    }
+    if (!quantity || quantity <= 0) {
+      showOrderMessage('Please enter a valid quantity', 'error');
+      return;
+    }
+    if (!selectedAction) {
+      showOrderMessage('Please select an action (BUY or SELL)', 'error');
+      return;
+    }
+
+    const total = quantity * currentAssetPrice;
+
+    const transactionData = {
+      portfolio_id: portfolioSelect.value,
+      asset_id: currentAssetId,
+      quantity: quantity,
+      price: currentAssetPrice
+    };
+
+    try {
+      const confirmBtn = document.getElementById('confirmOrder');
+      confirmBtn.disabled = true;
+      confirmBtn.textContent = 'Processing...';
+
+      const isBuy = selectedAction === 'buy';
+      if (isBuy) {
+        await transactionApi.saveBuyTransaction(transactionData);
+      } else {
+        await transactionApi.saveSellTransaction(transactionData);
+      }
+
+      showOrderMessage(
+        `✓ ${selectedAction.toUpperCase()} order confirmed! ${quantity} ${currentAssetId} @ $${currentAssetPrice.toFixed(2)} each (Total: $${total.toFixed(2)})`,
+        'success'
+      );
+
+      // Clear form
+      document.getElementById('quantity').value = '';
+      document.getElementById('orderTotal').textContent = '$ 0.00';
+
+      // Auto-hide message after 5 seconds
+      setTimeout(hideOrderMessage, 5000);
+
+      confirmBtn.disabled = false;
+      confirmBtn.textContent = 'Confirm';
+    } catch (error) {
+      showOrderMessage(`✕ Failed to save transaction: ${error.message}`, 'error');
+      document.getElementById('confirmOrder').disabled = false;
+      document.getElementById('confirmOrder').textContent = 'Confirm';
+    }
   });
 
   // Asset Chart
