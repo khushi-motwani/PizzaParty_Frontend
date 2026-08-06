@@ -60,82 +60,78 @@
   <div class="max-w-7xl mx-auto">
     <div class="px-10 py-8">
 
-    <div class="grid grid-cols-2 gap-6">
+    <div class="grid grid-cols-3 gap-6" style="grid-template-rows: minmax(0, 1.5fr) minmax(0, 1.2fr); height: calc(100vh - 140px);">
 
-      <!-- LEFT SECTION: ASSET LIST + ASSET DETAILS -->
-      <div class="flex flex-col gap-6 h-screen">
-        <!-- ASSET / FAVOURITES LIST -->
-        <div class="border-2 border-secondary bg-white p-6 rounded-xl flex flex-col" style="height: 300px;">
-          <div class="flex gap-0 mb-4 overflow-hidden rounded-lg">
-            <button id="assetTab" class="flex-1 px-4 py-2 border-r border-secondary bg-secondary text-white font-bold text-sm active">Asset</button>
-            <button id="favouritesTab" class="flex-1 px-4 py-2 bg-white text-secondary font-bold text-sm hover:bg-gray-50">Favourites</button>
-          </div>
-          <input type="text" id="assetSearch" placeholder="Search Asset" class="w-full px-3 py-2 border-2 border-secondary text-secondary text-sm mb-4 bg-white rounded-lg">
-          <ul id="assetList" class="space-y-1 overflow-y-auto pr-2 flex-1">
-            <!-- Assets will be loaded dynamically here -->
-          </ul>
+      <!-- Col 1: ASSET / FAVOURITES LIST (spans 2 rows) -->
+      <div class="row-span-2 border-2 border-secondary bg-white p-6 rounded-xl flex flex-col">
+        <div class="flex gap-0 mb-4 overflow-hidden rounded-lg">
+          <button id="assetTab" class="flex-1 px-4 py-2 border-r border-secondary bg-secondary text-white font-bold text-sm active">Asset</button>
+          <button id="favouritesTab" class="flex-1 px-4 py-2 bg-white text-secondary font-bold text-sm hover:bg-gray-50">Favourites</button>
         </div>
+        <input type="text" id="assetSearch" placeholder="Search Asset" class="w-full px-3 py-2 border-2 border-secondary text-secondary text-sm mb-4 bg-white rounded-lg">
+        <ul id="assetList" class="space-y-1 overflow-y-auto pr-2 flex-1">
+          <!-- Assets will be loaded dynamically here -->
+        </ul>
+      </div>
 
-        <!-- ASSET DETAILS -->
-        <div class="border-2 border-secondary bg-white p-6 rounded-xl flex-1 flex flex-col">
-          <div class="text-xs text-secondary opacity-70 tracking-wide font-bold mb-4 michroma-regular">ASSET DETAILS</div>
-          <div class="flex gap-0 mb-4 overflow-hidden rounded-lg">
-            <button class="tf-btn flex-1 px-3 py-2 border-r border-secondary bg-secondary text-white font-bold text-sm active" data-range="1W">1W</button>
-            <button class="tf-btn flex-1 px-3 py-2 border-r border-secondary bg-white text-secondary font-bold text-sm hover:bg-gray-50" data-range="1M">1M</button>
-            <button class="tf-btn flex-1 px-3 py-2 bg-white text-secondary font-bold text-sm hover:bg-gray-50" data-range="1Y">1Y</button>
-          </div>
-          <div class="w-full flex-1">
-            <canvas id="assetChart"></canvas>
+      <!-- Col 2: ASSET PRICE (Row 1) -->
+      <div class="border-2 border-secondary bg-white p-4 rounded-xl">
+        <div class="text-xs text-secondary opacity-70 tracking-wide font-bold mb-2 michroma-regular">ASSET PRICE</div>
+        <div class="flex justify-between items-start">
+          <span id="assetPrice" class="text-4xl font-bold text-accent">$ 123.78</span>
+          <div class="text-right text-sm">
+            <div class="text-secondary text-xs opacity-70">TODAY</div>
+            <div id="assetTodayChange" class="font-semibold text-success">+$ 8.50</div>
+            <div class="text-success text-xs mt-1">+7.4%</div>
           </div>
         </div>
       </div>
 
-      <!-- RIGHT SECTION: ASSET PRICE + ORDER -->
-      <div>
-        <div class="border-2 border-secondary bg-white p-6 rounded-xl mb-6">
-          <div class="text-xs text-secondary opacity-70 tracking-wide font-bold mb-4 michroma-regular">ASSET PRICE</div>
-          <div class="flex justify-between items-start">
-            <span id="assetPrice" class="text-4xl font-bold text-accent">$ 123.78</span>
-            <div class="text-right text-sm">
-              <div class="text-secondary text-xs opacity-70">TODAY</div>
-              <div id="assetTodayChange" class="font-semibold text-success">+$ 8.50</div>
-              <div class="text-success text-xs mt-1">+7.4%</div>
-            </div>
+      <!-- Col 3: ORDER (Row 1) -->
+      <div class="border-2 border-secondary bg-white p-4 rounded-xl flex flex-col">
+        <div class="text-xs text-secondary opacity-70 tracking-wide font-bold mb-2 michroma-regular">ORDER</div>
+
+        <div class="flex items-center justify-between mb-3">
+          <label for="orderPortfolio" class="text-sm">Portfolio</label>
+          <select id="orderPortfolio" class="px-3 py-2 border-2 border-secondary text-secondary text-sm bg-white rounded-lg min-w-40">
+            <option>Portfolio A</option>
+            <option>Portfolio B</option>
+          </select>
+        </div>
+
+        <button id="currentBalance" class="w-full px-3 py-2 bg-gray-200 text-secondary text-center text-sm mb-3 rounded-lg font-semibold">Balance: $85,230.50</button>
+
+        <div class="flex items-center justify-between mb-3">
+          <label class="text-sm font-semibold">Action</label>
+          <div class="flex gap-6">
+            <label class="flex items-center gap-2 text-sm cursor-pointer"><input type="radio" name="action" value="buy" checked> BUY</label>
+            <label class="flex items-center gap-2 text-sm cursor-pointer"><input type="radio" name="action" value="sell"> SELL</label>
           </div>
         </div>
 
-        <div class="border-2 border-secondary bg-white p-6 rounded-xl">
-          <div class="text-xs text-secondary opacity-70 tracking-wide font-bold mb-4 michroma-regular">ORDER</div>
+        <div class="flex items-center justify-between mb-3">
+          <label for="quantity" class="text-sm font-semibold">Quantity</label>
+          <input type="number" id="quantity" min="0" placeholder="0" class="px-3 py-2 border-2 border-secondary text-secondary text-sm bg-white rounded-lg min-w-40">
+        </div>
 
-          <div class="flex items-center justify-between mb-4">
-            <label for="orderPortfolio" class="text-sm">Portfolio</label>
-            <select id="orderPortfolio" class="px-3 py-2 border-2 border-secondary text-secondary text-sm bg-white rounded-lg min-w-40">
-              <option>Portfolio A</option>
-              <option>Portfolio B</option>
-            </select>
-          </div>
+        <div class="flex items-center justify-between mb-3">
+          <label class="text-sm font-semibold">Total</label>
+          <span id="orderTotal" class="text-2xl font-bold text-accent">$ 0.00</span>
+        </div>
 
-          <button id="currentBalance" class="w-full px-3 py-2 bg-gray-200 text-secondary text-center text-sm mb-4 rounded-lg font-semibold">Balance: $85,230.50</button>
+        <button id="confirmOrder" class="w-full px-4 py-3 bg-secondary text-white font-bold text-sm cursor-pointer hover:bg-accent transition rounded-lg">Confirm</button>
+      </div>
 
-          <div class="flex items-center justify-between mb-4">
-            <label class="text-sm font-semibold">Action</label>
-            <div class="flex gap-6">
-              <label class="flex items-center gap-2 text-sm cursor-pointer"><input type="radio" name="action" value="buy" checked> BUY</label>
-              <label class="flex items-center gap-2 text-sm cursor-pointer"><input type="radio" name="action" value="sell"> SELL</label>
-            </div>
-          </div>
-
-          <div class="flex items-center justify-between mb-4">
-            <label for="quantity" class="text-sm font-semibold">Quantity</label>
-            <input type="number" id="quantity" min="0" placeholder="0" class="px-3 py-2 border-2 border-secondary text-secondary text-sm bg-white rounded-lg min-w-40">
-          </div>
-
-          <div class="flex items-center justify-between mb-6">
-            <label class="text-sm font-semibold">Total</label>
-            <span id="orderTotal" class="text-2xl font-bold text-accent">$ 0.00</span>
-          </div>
-
-          <button id="confirmOrder" class="w-full px-4 py-3 bg-secondary text-white font-bold text-sm cursor-pointer hover:bg-accent transition rounded-lg">Confirm</button>
+      <!-- Col 2-3: ASSET DETAILS (Row 2) -->
+      <div class="col-span-2 border-2 border-secondary bg-white p-4 rounded-xl flex flex-col">
+        <div class="text-xs text-secondary opacity-70 tracking-wide font-bold mb-2 michroma-regular">ASSET DETAILS</div>
+        <div class="flex gap-0 mb-2 overflow-hidden rounded-lg">
+          <button class="tf-btn flex-1 px-3 py-2 border-r border-secondary bg-secondary text-white font-bold text-sm active" data-range="1W">1W</button>
+          <button class="tf-btn flex-1 px-3 py-2 border-r border-secondary bg-white text-secondary font-bold text-sm hover:bg-gray-50" data-range="1M">1M</button>
+          <button class="tf-btn flex-1 px-3 py-2 bg-white text-secondary font-bold text-sm hover:bg-gray-50" data-range="1Y">1Y</button>
+        </div>
+        <div class="w-full flex-1" style="position: relative;">
+          <canvas id="assetChart"></canvas>
         </div>
       </div>
 

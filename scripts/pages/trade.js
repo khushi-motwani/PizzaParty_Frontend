@@ -166,13 +166,14 @@ async function loadDefaultAssetDetails() {
 }
 
 function updateTabUI(activeTabId) {
-  const tabs = [document.getElementById('assetTab'), document.getElementById('favouritesTab')];
-  tabs.forEach(tab => {
-    tab.classList.remove('bg-secondary', 'text-white');
-    tab.classList.add('bg-white', 'text-secondary');
-  });
-  document.getElementById(activeTabId).classList.add('bg-secondary', 'text-white');
-  document.getElementById(activeTabId).classList.remove('bg-white', 'text-secondary');
+  const activeTab = document.getElementById(activeTabId);
+  const inactiveTab = activeTabId === 'assetTab' ? document.getElementById('favouritesTab') : document.getElementById('assetTab');
+
+  activeTab.classList.remove('bg-white', 'text-secondary');
+  activeTab.classList.add('bg-secondary', 'text-white');
+
+  inactiveTab.classList.remove('bg-secondary', 'text-white');
+  inactiveTab.classList.add('bg-white', 'text-secondary');
 }
 
 function initializeApp() {
@@ -275,7 +276,7 @@ function initializeApp() {
     },
     options: {
       responsive: true,
-      maintainAspectRatio: true,
+      maintainAspectRatio: false,
       plugins: {
         legend: { display: false }
       },
