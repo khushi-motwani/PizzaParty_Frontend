@@ -1,4 +1,4 @@
-import { createDeposit} from '../api/transactions.js';
+import { createDeposit, saveBuyTransaction, saveSellTransaction } from '../api/transactions.js';
 
 export function formatMonetaryValue(value) {
   const formattedValue = new Intl.NumberFormat('en-US', {
@@ -28,7 +28,7 @@ export function renderPortfolioDropdown(portfolios) {
 export function renderPortfoliosList(portfolios) {
   const portfolioList = document.getElementById("portfolioList");
   portfolioList.innerHTML = '<div class="font-semibold text-secondary mb-4">Your Portfolios</div>';
-  
+
   portfolios.forEach((portfolio,index) => {
         const name = portfolio.portfolio_name;
         const balance = typeof portfolio.portfolio_balance === 'number'
@@ -37,20 +37,20 @@ export function renderPortfoliosList(portfolios) {
         portfolioList.innerHTML += `
           <div class="text-sm text-secondary mb-3 ${index > 0 ? 'pt-3 border-t border-gray-200' : ''}">📍 ${name}</div>
           <div class="text-lg font-bold ${index % 2 === 0 ? 'text-primary' : 'text-secondary'} mb-4"> ${formatMonetaryValue(balance)}</div>
-          <button 
+          <button
           class="editPortfolioBtn px-3 py-1 text-xs border-2 border-secondary rounded-lg hover:bg-secondary hover:text-white transition"
           data-id="${portfolio.portfolio_id}">
           Edit
           </button>
         `
   });
-  initializePortfolioModal();
+  initializePortfolioModal(portfolios);
 }
 
-export function initializePortfolioModal() {
+export function initializePortfolioModal(portfolios) {
     const modal = document.getElementById("portfolioModal");
     const form = document.getElementById("portfolioForm");
-    
+
     attachEditListeners(portfolios);
 
     document.getElementById("portfolioModalCancel")
@@ -67,12 +67,10 @@ export function initializePortfolioModal() {
 
         // TODO: add validation of input
         try {
-          await createTransaction({
-            portfolio_id: portfolioId, 
-            asset_id: NaN, 
-            transaction_type: transactionType, 
-            quantity: quantity, 
-            price: NaN,
+          await createDeposit({
+            portfolio_id: portfolioId,
+            transaction_type: transactionType,
+            quantity: quantity
           });
 
           // Close the modal after a successful API call
