@@ -7,7 +7,18 @@ export async function apiRequest(path, options = {}) {
   });
 
   if (!response.ok) {
-    throw new Error(`HTTP ${response.status}`);
+    let errorMessage = `HTTP ${response.status}`;
+    try {
+      const errorBody = await response.json();
+      if (errorBody.error) {
+        errorMessage = errorBody.error;
+      } else if (errorBody.message) {
+        errorMessage = errorBody.message;
+      }
+    } catch {
+      // If response body is not JSON, use status code
+    }
+    throw new Error(errorMessage);
   }
 
   return response.json();

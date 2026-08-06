@@ -55,8 +55,24 @@ function formatTransaction(trans) {
   };
 }
 
-export function createDeposit(trans) {
-    return apiRequest("/transactions/create_deposit", {method: "POST", body: JSON.stringify(trans)});
+export function createDeposit(transactionData) {
+    return apiRequest("/transactions/create_deposit", {
+        method: "POST",
+        body: JSON.stringify({
+            portfolio_id: transactionData.portfolio_id,
+            amount: transactionData.amount
+        })
+    });
+}
+
+export function createWithdrawal(transactionData) {
+    return apiRequest("/transactions/create_withdrawal", {
+        method: "POST",
+        body: JSON.stringify({
+            portfolio_id: transactionData.portfolio_id,
+            amount: transactionData.amount
+        })
+    });
 }
 
 export function updateTransaction(id, updates) {

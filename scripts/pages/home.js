@@ -11,7 +11,22 @@ let currentFilter = 'all';
 let currentPage = 1;
 const itemsPerPage = 5;
 
-async function loadTransactionsForPortfolio(portfolioId) {
+export function getSelectedPortfolioId() {
+  return selectedPortfolioId;
+}
+
+export async function refreshPortfolios() {
+  try {
+    portfolios = await portfolioApi.getPortfolios();
+    console.log('Portfolios refreshed:', portfolios);
+    return portfolios;
+  } catch (error) {
+    console.error('Failed to refresh portfolios:', error);
+    return portfolios;
+  }
+}
+
+export async function loadTransactionsForPortfolio(portfolioId) {
   try {
     currentPage = 1;
     currentFilter = 'all';
@@ -35,7 +50,7 @@ async function loadTransactionsForPortfolio(portfolioId) {
   }
 }
 
-async function initializePortfolioInfo(portfolios) {
+export async function initializePortfolioInfo(portfolios) {
   let count;
   let total;
 
