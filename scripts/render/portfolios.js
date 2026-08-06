@@ -154,7 +154,7 @@ export function initializePortfolioModal(portfolios) {
           }
 
         } catch (error) {
-          showPortfolioMessage(`✕ Failed to save transaction: ${error.message}`, 'error');
+          showPortfolioMessage(`Failed to save transaction: ${error.message}`, 'error');
           // Get fresh button reference for error case too
           submitBtn = document.getElementById("portfolioModalSave");
           if (submitBtn) {
