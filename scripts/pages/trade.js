@@ -126,6 +126,11 @@ async function selectAsset(assetId) {
     selectedAsset = allAssets.find(a => a.asset_id === assetId);
     const quote = await assetApi.fetchQuote(assetId);
     currentAssetPrice = quote.price;
+
+    // Display asset name
+    const assetNameDisplay = document.getElementById('assetNameDisplay');
+    assetNameDisplay.textContent = selectedAsset ? `${selectedAsset.asset_name} (${selectedAsset.asset_id})` : '';
+
     assetRender.displayAssetDetails(quote);
   } catch (error) {
     console.error('Failed to select asset:', error);
