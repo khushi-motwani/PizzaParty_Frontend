@@ -26,37 +26,35 @@ export function renderAssetList(displayAssets, favouriteAssets) {
 
 export function createAssetListItemHTML(asset, favouriteAssets) {
   const typeColors = {
+    'EQUITY': '#D76E25',
     'STOCK': '#D76E25',
     'ETF': '#30983E',
     'BOND': '#9D5826',
     'CRYPTO': '#9C2913',
+    'CRYPTOCURRENCY': '#9C2913',
     'COMMODITY': '#E9C590'
   };
 
-  const barColor = typeColors[asset.asset_type] || '#9D5826';
-  const widthPercent = Math.min(100, 40 + (asset.asset_name.length * 5));
+  const assetTypeUpper = asset.asset_type?.toUpperCase()?.trim() || 'BOND';
+  const tagColor = typeColors[assetTypeUpper] || '#9D5826';
+  console.log('Asset:', asset.asset_name, 'Type:', asset.asset_type, 'Normalized:', assetTypeUpper, 'Color:', tagColor);
   const isFavourite = favouriteAssets.some(a => a.asset_id === asset.asset_id);
   const starIcon = isFavourite ? '★' : '☆';
 
   return `
     <div class="flex flex-col p-3 cursor-pointer hover:bg-cream rounded-lg transition border-l-4"
          data-asset-id="${asset.asset_id}"
-         style="border-left-color: ${barColor};"
+         style="border-left-color: ${tagColor};"
          title="${asset.asset_name} (${asset.asset_type}) - ${asset.asset_sector}">
       <div class="flex items-center justify-between mb-2">
         <span class="text-sm font-semibold text-secondary">${asset.asset_name}</span>
         <div class="flex items-center gap-2">
-          <span class="text-xs bg-secondary text-white px-2 py-1 rounded">${asset.asset_type}</span>
+          <span class="text-xs text-white px-2 py-1 rounded" style="background-color: ${tagColor};">${assetTypeUpper}</span>
           <button class="favorite-btn transition hover:scale-125"
                   data-asset-id="${asset.asset_id}"
-                  style="font-size: 28px; color: ${isFavourite ? '#FFD700' : '#E8E8E8'}; cursor: pointer; line-height: 1; padding: 0 4px;">
+                  style="font-size: 28px; color: ${isFavourite ? '#FFFFFF' : '#E8E8E8'}; background-color: ${isFavourite ? '#9D5826' : 'transparent'}; cursor: pointer; line-height: 1; padding: 0 4px; border-radius: 4px;">
             ${starIcon}
           </button>
-        </div>
-      </div>
-      <div class="flex items-center gap-2 mb-2">
-        <div class="w-full bg-gray-200 rounded-full h-2">
-          <div class="h-2 rounded-full" style="width: ${widthPercent}%; background-color: ${barColor};"></div>
         </div>
       </div>
       <div class="flex justify-between text-xs text-secondary opacity-60">
