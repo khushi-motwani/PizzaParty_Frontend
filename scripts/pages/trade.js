@@ -204,11 +204,9 @@ function initializeApp() {
       const isFavourite = favouriteAssets.some(a => a.asset_id === assetId);
       if (isFavourite) {
         favoriteBtn.style.color = '#E8E8E8';
-        favoriteBtn.style.backgroundColor = 'transparent';
         favoriteBtn.textContent = '☆';
       } else {
-        favoriteBtn.style.color = '#FFFFFF';
-        favoriteBtn.style.backgroundColor = '#9D5826';
+        favoriteBtn.style.color = '#FFD700';
         favoriteBtn.textContent = '★';
       }
 
