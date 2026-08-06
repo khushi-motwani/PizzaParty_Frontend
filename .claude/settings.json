@@ -5,7 +5,23 @@
       "Bash(Start-Sleep -Milliseconds 500)",
       "Bash(chromium-cli --screenshot \"c:\\\\Users\\\\Administrator\\\\Desktop\\\\pizzaparty\\\\PizzaParty_Frontend\\\\home.html\" --output-file \"c:\\\\temp\\\\home-screenshot.png\")",
       "Bash(curl -s http://localhost:8000/home.html)",
-      "Bash(curl -s http://localhost:8000/trade.html)"
+      "Bash(curl -s http://localhost:8000/trade.html)",
+      "Bash(ls -la \"c:\\\\Users\\\\Administrator\\\\Desktop\\\\pizzaparty\\\\PizzaParty_Frontend\\\\\" | head -20)",
+      "Read(//c/Users/Administrator/Desktop/pizzaparty/**)",
+      "PowerShell(python --version)",
+      "PowerShell(curl -s http://localhost:8000/trade.html)",
+      "PowerShell(head -c 100)",
+      "Bash(Get-ChildItem -Recurse -Include \"*.tsx\", \"*.jsx\", \"*.js\", \"*.css\" -Depth 3)",
+      "Bash(chromium-cli http://localhost:8000/trade.html --screenshot)",
+      "PowerShell(Start-Process \"http://localhost:8000/trade.html\")",
+      "Bash(python -m http.server 8000 --bind 127.0.0.1)",
+      "Bash(curl -s http://127.0.0.1:8000/trade.html)",
+      "PowerShell(Start-Process \"http://127.0.0.1:8000/trade.html\")",
+      "Bash(timeout 5 python3)",
+      "Bash(/c/Users/Administrator/AppData/Local/Programs/Python/Python313/python)",
+      "Read(//c/Users/Administrator/Desktop/**)",
+      "PowerShell(Start-Process \"C:\\\\Users\\\\Administrator\\\\Desktop\\\\pizzaparty\\\\PizzaParty_Frontend\\\\trade.html\")",
+      "Bash(curl -s http://localhost:8000/test-favorite.html)"
     ]
   }
 }

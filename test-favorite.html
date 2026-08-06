@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Test Favorite Button</title>
+<link rel="icon" type="image/png" href="logo.png">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body { background-color: #F1D7B2; }
+  .asset-selected {
+    background-color: #E9C590 !important;
+  }
+</style>
+</head>
+<body class="bg-page-bg text-secondary">
+
+<div class="min-h-screen w-full">
+  <header class="bg-light-cream border-b-2 border-secondary px-10 py-4">
+    <h1 class="text-4xl font-light text-secondary">Test: Favorite Button Fix</h1>
+  </header>
+
+  <div class="max-w-2xl mx-auto px-10 py-8">
+    <div class="border-2 border-secondary bg-white p-6 rounded-xl">
+      <h2 class="text-xl font-bold mb-4 text-secondary">Asset List</h2>
+      <ul id="assetList" class="space-y-2">
+        <!-- Test items will be added here -->
+      </ul>
+    </div>
+
+    <div class="mt-4 p-4 bg-white border-2 border-secondary rounded-xl">
+      <p class="text-sm text-secondary">
+        <strong>Instructions:</strong> Click the star button on an asset. It should immediately turn white text with brown background, with no lag.
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Mock data
+  const mockAssets = [
+    { asset_id: 'AAPL', asset_name: 'Apple Inc.', asset_type: 'STOCK', asset_sector: 'Technology' },
+    { asset_id: 'GOOGL', asset_name: 'Alphabet Inc.', asset_type: 'STOCK', asset_sector: 'Technology' },
+    { asset_id: 'MSFT', asset_name: 'Microsoft Corp.', asset_type: 'STOCK', asset_sector: 'Technology' }
+  ];
+
+  let favouriteAssets = [];
+
+  function createAssetListItemHTML(asset) {
+    const typeColors = {
+      'EQUITY': '#D76E25',
+      'STOCK': '#D76E25',
+      'ETF': '#30983E',
+      'BOND': '#9D5826',
+      'CRYPTO': '#9C2913',
+      'CRYPTOCURRENCY': '#9C2913',
+      'COMMODITY': '#E9C590'
+    };
+
+    const assetTypeUpper = asset.asset_type?.toUpperCase()?.trim() || 'BOND';
+    const tagColor = typeColors[assetTypeUpper] || '#9D5826';
+    const isFavourite = favouriteAssets.some(a => a.asset_id === asset.asset_id);
+    const starIcon = isFavourite ? '★' : '☆';
+
+    return `
+      <div class="flex flex-col p-3 cursor-pointer hover:bg-cream rounded-lg transition border-l-4"
+           data-asset-id="${asset.asset_id}"
+           style="border-left-color: ${tagColor};">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-sm font-semibold text-secondary">${asset.asset_name}</span>
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-white px-2 py-1 rounded" style="background-color: ${tagColor};">${assetTypeUpper}</span>
+            <button class="favorite-btn transition hover:scale-125"
+                    data-asset-id="${asset.asset_id}"
+                    style="font-size: 28px; color: ${isFavourite ? '#FFFFFF' : '#E8E8E8'}; background-color: ${isFavourite ? '#9D5826' : 'transparent'}; cursor: pointer; line-height: 1; padding: 0 4px; border-radius: 4px;">
+              ${starIcon}
+            </button>
+          </div>
+        </div>
+        <div class="flex justify-between text-xs text-secondary opacity-60">
+          <span>${asset.asset_id}</span>
+          <span>${asset.asset_sector}</span>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderAssetList() {
+    const list = document.getElementById('assetList');
+    list.innerHTML = '';
+    mockAssets.forEach(asset => {
+      const li = document.createElement('li');
+      li.innerHTML = createAssetListItemHTML(asset);
+      list.appendChild(li);
+    });
+  }
+
+  function toggleFavourite(assetId) {
+    const asset = mockAssets.find(a => a.asset_id === assetId);
+    if (!asset) return;
+
+    const isFavourite = favouriteAssets.some(a => a.asset_id === assetId);
+
+    if (isFavourite) {
+      favouriteAssets = favouriteAssets.filter(a => a.asset_id !== assetId);
+    } else {
+      favouriteAssets.push(asset);
+    }
+
+    renderAssetList();
+  }
+
+  // Initialize
+  document.getElementById('assetList').addEventListener('click', async (e) => {
+    const favoriteBtn = e.target.closest('.favorite-btn');
+    if (favoriteBtn) {
+      e.stopPropagation();
+      const assetId = favoriteBtn.dataset.assetId;
+
+      // Optimistic UI update: immediately change button style
+      const isFavourite = favouriteAssets.some(a => a.asset_id === assetId);
+      if (isFavourite) {
+        favoriteBtn.style.color = '#E8E8E8';
+        favoriteBtn.style.backgroundColor = 'transparent';
+        favoriteBtn.textContent = '☆';
+      } else {
+        favoriteBtn.style.color = '#FFFFFF';
+        favoriteBtn.style.backgroundColor = '#9D5826';
+        favoriteBtn.textContent = '★';
+      }
+
+      toggleFavourite(assetId);
+      return;
+    }
+  });
+
+  renderAssetList();
+</script>
+
+</body>
+</html>

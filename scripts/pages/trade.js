@@ -81,6 +81,14 @@ async function initialize() {
 function renderAssetList() {
   const displayAssets = getDisplayAssets();
   assetRender.renderAssetList(displayAssets, favouriteAssets);
+
+  // Reapply selected class to currentAssetId if it exists in the list
+  if (currentAssetId) {
+    const selectedElement = document.querySelector(`div[data-asset-id="${currentAssetId}"]`);
+    if (selectedElement) {
+      selectedElement.classList.add('asset-selected');
+    }
+  }
 }
 
 async function setTab(tab) {
@@ -188,17 +196,24 @@ async function loadDefaultAssetDetails() {
     currentAssetId = defaultAssetId;
     await selectAsset(defaultAssetId);
     await updateChart(defaultAssetId, currentTimeframe);
+
+    // Highlight the default asset
+    const defaultAssetElement = document.querySelector(`div[data-asset-id="${defaultAssetId}"]`);
+    if (defaultAssetElement) {
+      defaultAssetElement.classList.add('asset-selected');
+    }
   }
 }
 
 function updateTabUI(activeTabId) {
-  const tabs = [document.getElementById('assetTab'), document.getElementById('favouritesTab')];
-  tabs.forEach(tab => {
-    tab.classList.remove('bg-secondary', 'text-white');
-    tab.classList.add('bg-white', 'text-secondary');
-  });
-  document.getElementById(activeTabId).classList.add('bg-secondary', 'text-white');
-  document.getElementById(activeTabId).classList.remove('bg-white', 'text-secondary');
+  const activeTab = document.getElementById(activeTabId);
+  const inactiveTab = activeTabId === 'assetTab' ? document.getElementById('favouritesTab') : document.getElementById('assetTab');
+
+  activeTab.classList.remove('bg-white', 'text-secondary');
+  activeTab.classList.add('bg-secondary', 'text-white');
+
+  inactiveTab.classList.remove('bg-secondary', 'text-white');
+  inactiveTab.classList.add('bg-white', 'text-secondary');
 }
 
 function initializeApp() {
@@ -224,6 +239,17 @@ function initializeApp() {
     if (favoriteBtn) {
       e.stopPropagation();
       const assetId = favoriteBtn.dataset.assetId;
+
+      // Optimistic UI update: immediately change button style
+      const isFavourite = favouriteAssets.some(a => a.asset_id === assetId);
+      if (isFavourite) {
+        favoriteBtn.style.color = '#E8E8E8';
+        favoriteBtn.textContent = '☆';
+      } else {
+        favoriteBtn.style.color = '#FFD700';
+        favoriteBtn.textContent = '★';
+      }
+
       toggleFavourite(assetId);
       return;
     }
@@ -231,6 +257,15 @@ function initializeApp() {
     const div = e.target.closest('div[data-asset-id]');
     if (!div) return;
     const assetId = div.dataset.assetId;
+
+    // Remove selected class from all assets
+    document.querySelectorAll('div[data-asset-id]').forEach(el => {
+      el.classList.remove('asset-selected');
+    });
+
+    // Add selected class to clicked asset
+    div.classList.add('asset-selected');
+
     currentAssetId = assetId;
     await selectAsset(assetId);
     await updateChart(assetId, currentTimeframe);
@@ -354,7 +389,7 @@ function initializeApp() {
     },
     options: {
       responsive: true,
-      maintainAspectRatio: true,
+      maintainAspectRatio: false,
       plugins: {
         legend: { display: false }
       },
