@@ -52,7 +52,7 @@ export function createAssetListItemHTML(asset, favouriteAssets) {
           <span class="text-xs text-white px-2 py-1 rounded" style="background-color: ${tagColor};">${assetTypeUpper}</span>
           <button class="favorite-btn transition hover:scale-125"
                   data-asset-id="${asset.asset_id}"
-                  style="font-size: 28px; color: ${isFavourite ? '#FFD700' : '#E8E8E8'}; cursor: pointer; line-height: 1; padding: 0 4px;">
+                  style="font-size: 28px; color: ${isFavourite ? '#FFFFFF' : '#E8E8E8'}; background-color: ${isFavourite ? '#9D5826' : 'transparent'}; cursor: pointer; line-height: 1; padding: 0 4px; border-radius: 4px;">
             ${starIcon}
           </button>
         </div>
