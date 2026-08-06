@@ -21,7 +21,8 @@
       "Bash(/c/Users/Administrator/AppData/Local/Programs/Python/Python313/python)",
       "Read(//c/Users/Administrator/Desktop/**)",
       "PowerShell(Start-Process \"C:\\\\Users\\\\Administrator\\\\Desktop\\\\pizzaparty\\\\PizzaParty_Frontend\\\\trade.html\")",
-      "Bash(curl -s http://localhost:8000/test-favorite.html)"
+      "Bash(curl -s http://localhost:8000/test-favorite.html)",
+      "Bash(start http://localhost:8000/trade.html)"
     ]
   }
 }

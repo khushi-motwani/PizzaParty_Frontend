@@ -61,7 +61,7 @@
   <div class="max-w-7xl mx-auto">
     <div class="px-10 py-8">
 
-    <div class="grid grid-cols-3 gap-6" style="grid-template-rows: minmax(0, 1.5fr) minmax(0, 1.2fr); height: calc(100vh - 140px);">
+    <div class="grid grid-cols-3 gap-6" style="grid-template-rows: minmax(0, 3fr) minmax(0, 2fr); height: calc(100vh - 140px);">
 
       <!-- Col 1: ASSET / FAVOURITES LIST (spans 2 rows) -->
       <div class="row-span-2 border-2 border-secondary bg-white p-6 rounded-xl flex flex-col">
@@ -89,38 +89,39 @@
       </div>
 
       <!-- Col 3: ORDER (Row 1) -->
-      <div class="border-2 border-secondary bg-white p-4 rounded-xl flex flex-col">
-        <div class="text-xs text-secondary opacity-70 tracking-wide font-bold mb-2 michroma-regular">ORDER</div>
-        <p class="text-sm text-secondary mb-4">Select a Portfolio!</p>
-        <div class="flex items-center justify-between mb-3">
-          <label for="orderPortfolio" class="text-sm">Portfolio</label>
-          <select id="orderPortfolio" class="px-3 py-2 border-2 border-secondary text-secondary text-sm bg-white rounded-lg min-w-40">
-            <option value="">Select Portfolio</option>
+      <div class="border-2 border-secondary bg-white p-4 rounded-xl flex flex-col justify-between">
+        <div>
+          <div class="text-xs text-secondary opacity-70 tracking-wide font-bold mb-2 michroma-regular">ORDER</div>
+          <p class="text-sm text-secondary mb-4">Select a Portfolio!</p>
+          <div class="flex items-center justify-between mb-3">
+            <label for="orderPortfolio" class="text-sm">Portfolio</label>
+            <select id="orderPortfolio" class="px-3 py-2 border-2 border-secondary text-secondary text-sm bg-white rounded-lg min-w-40">
+              <option value="">Select Portfolio</option>
 
-          </select>
-        </div>
+            </select>
+          </div>
 
-        <button id="currentBalance" class="w-full px-3 py-2 bg-gray-200 text-secondary text-center text-sm mb-3 rounded-lg font-semibold">Balance: $85,230.50</button>
+          <button id="currentBalance" class="w-full px-3 py-2 bg-gray-200 text-secondary text-center text-sm mb-3 rounded-lg font-semibold">Balance: $85,230.50</button>
 
-        <div id="orderMessage" class="mb-4 p-3 rounded-lg hidden text-sm font-semibold" role="alert"></div>
-        <div class="flex items-center justify-between mb-3">
-          <label class="text-sm font-semibold">Action</label>
-          <div class="flex gap-6">
-            <label class="flex items-center gap-2 text-sm cursor-pointer"><input type="radio" name="action" value="buy" checked> BUY</label>
-            <label class="flex items-center gap-2 text-sm cursor-pointer"><input type="radio" name="action" value="sell"> SELL</label>
+          <div id="orderMessage" class="mb-4 p-3 rounded-lg hidden text-sm font-semibold" role="alert"></div>
+          <div class="flex items-center justify-between mb-3">
+            <label class="text-sm font-semibold">Action</label>
+            <div class="flex gap-6">
+              <label class="flex items-center gap-2 text-sm cursor-pointer"><input type="radio" name="action" value="buy" checked> BUY</label>
+              <label class="flex items-center gap-2 text-sm cursor-pointer"><input type="radio" name="action" value="sell"> SELL</label>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between mb-3">
+            <label for="quantity" class="text-sm font-semibold">Quantity</label>
+            <input type="number" id="quantity" min="0" placeholder="0" class="px-3 py-2 border-2 border-secondary text-secondary text-sm bg-white rounded-lg min-w-40">
+          </div>
+
+          <div class="flex items-center justify-between mb-3">
+            <label class="text-sm font-semibold">Total</label>
+            <span id="orderTotal" class="text-2xl font-bold text-accent">$ 0.00</span>
           </div>
         </div>
-
-        <div class="flex items-center justify-between mb-3">
-          <label for="quantity" class="text-sm font-semibold">Quantity</label>
-          <input type="number" id="quantity" min="0" placeholder="0" class="px-3 py-2 border-2 border-secondary text-secondary text-sm bg-white rounded-lg min-w-40">
-        </div>
-
-        <div class="flex items-center justify-between mb-3">
-          <label class="text-sm font-semibold">Total</label>
-          <span id="orderTotal" class="text-2xl font-bold text-accent">$ 0.00</span>
-        </div>
-
         <button id="confirmOrder" class="w-full px-4 py-3 bg-secondary text-white font-bold text-sm cursor-pointer hover:bg-accent transition rounded-lg">Confirm</button>
       </div>
 
