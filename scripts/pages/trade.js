@@ -15,21 +15,30 @@ let currentAssetPrice = 0;
 
 function showOrderMessage(message, type) {
   const messageEl = document.getElementById('orderMessage');
-  messageEl.textContent = message;
+  const messageText = document.getElementById('orderMessageText');
+  const closeBtn = document.getElementById('orderMessageClose');
+  const confirmBtn = document.getElementById('confirmOrder');
+  messageText.textContent = message;
   messageEl.classList.remove('hidden', 'bg-success', 'text-white', 'bg-accent');
+  confirmBtn.classList.add('hidden');
 
   if (type === 'success') {
     messageEl.classList.add('bg-success', 'text-white');
+    closeBtn.style.color = '#FFFFFF';
   } else if (type === 'error') {
     messageEl.classList.add('bg-accent', 'text-white');
+    closeBtn.style.color = '#FFFFFF';
   }
 
+  closeBtn.onclick = hideOrderMessage;
   messageEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
 function hideOrderMessage() {
   const messageEl = document.getElementById('orderMessage');
+  const confirmBtn = document.getElementById('confirmOrder');
   messageEl.classList.add('hidden');
+  confirmBtn.classList.remove('hidden');
 }
 
 function filterAssets(assets, query) {

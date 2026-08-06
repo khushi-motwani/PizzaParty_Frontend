@@ -40,6 +40,14 @@
   .asset-selected {
     background-color: #E9C590 !important;
   }
+  #orderMessage {
+    position: absolute;
+    top: 40px;
+    left: 0;
+    right: 0;
+    margin: 16px;
+    z-index: 10;
+  }
 </style>
 </head>
 <body class="bg-page-bg text-secondary">
@@ -89,7 +97,7 @@
       </div>
 
       <!-- Col 3: ORDER (Row 1) -->
-      <div class="border-2 border-secondary bg-white p-4 rounded-xl flex flex-col justify-between">
+      <div class="border-2 border-secondary bg-white p-4 rounded-xl flex flex-col justify-between relative">
         <div>
           <div class="text-xs text-secondary opacity-70 tracking-wide font-bold mb-2 michroma-regular">ORDER</div>
           <p class="text-sm text-secondary mb-4">Select a Portfolio!</p>
@@ -103,7 +111,10 @@
 
           <button id="currentBalance" class="w-full px-3 py-2 bg-gray-200 text-secondary text-center text-sm mb-3 rounded-lg font-semibold">Balance: $85,230.50</button>
 
-          <div id="orderMessage" class="mb-4 p-3 rounded-lg hidden text-sm font-semibold" role="alert"></div>
+          <div id="orderMessage" class="mb-4 p-3 rounded-lg hidden text-sm font-semibold flex items-center justify-between" role="alert">
+            <span id="orderMessageText"></span>
+            <button id="orderMessageClose" class="ml-4 text-xl font-bold cursor-pointer leading-none">&times;</button>
+          </div>
           <div class="flex items-center justify-between mb-3">
             <label class="text-sm font-semibold">Action</label>
             <div class="flex gap-6">
